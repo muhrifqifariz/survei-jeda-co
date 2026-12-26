@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4E6119">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Jeda Survei</title>
+<style>
+  :root{ --olive:#4E6119; --olive-dark:#3B4A12; --cream:#F6F1E6; --cream-2:#ECE5D3; --ink:#2A2E22; --soft:#646B57; --line:#D9D1BC; --danger:#B42318; --ok:#2F6B1F; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:15px; line-height:1.45; }
+  header{ background:var(--olive); color:#fff; padding:16px 18px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
+  header img{ height:38px; }
+  header .eyebrow{ font-size:11px; letter-spacing:1.5px; opacity:.85; margin:0; }
+  header h1{ margin:0; font-size:20px; }
+  header .kanan{ margin-left:auto; }
+  header button{ background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:9px; padding:8px 12px; font-size:13px; font-weight:600; }
+  main{ max-width:640px; margin:0 auto; padding:16px 14px 60px; }
+  .screen{ display:none; } .screen.active{ display:block; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 12px; }
+  label{ display:block; font-size:12.5px; color:var(--soft); margin:12px 0 5px; font-weight:600; }
+  input[type=text], input[type=number], input[type=password], textarea, select{ width:100%; padding:10px 11px; font-size:15px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; }
+  textarea{ min-height:70px; resize:vertical; }
+  input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--olive); }
+  button{ font-family:inherit; cursor:pointer; }
+  .btn{ padding:11px 14px; border-radius:10px; border:1.5px solid var(--olive); background:#fff; color:var(--olive-dark); font-weight:650; font-size:14px; }
+  .btn.primary{ background:var(--olive); color:#fff; }
+  .btn.full{ width:100%; }
+  .btn.kecil{ padding:7px 10px; font-size:13px; }
+  .btn.bahaya{ border-color:var(--danger); color:var(--danger); }
+  .row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .row > *{ flex:1; }
+  .status{ text-align:center; min-height:18px; font-size:13px; margin:8px 0; color:var(--soft); }
+  .status.err{ color:var(--danger); font-weight:600; } .status.ok{ color:var(--ok); font-weight:600; }
+  .form-item h3{ margin:0 0 4px; font-size:16px; }
+  .badge{ display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px; }
+  .badge.on{ background:#E3EDCF; color:var(--olive-dark); } .badge.off{ background:#EEE; color:#777; }
+  .meta{ font-size:12.5px; color:var(--soft); margin:6px 0 10px; }
+  .soal{ border:1.5px solid var(--line); border-radius:12px; padding:12px; margin:10px 0; background:#FCFAF4; }
+  .soal .atas{ display:flex; gap:6px; align-items:center; margin-bottom:6px; }
+  .soal .no{ font-weight:800; color:var(--olive-dark); min-width:22px; }
+  .soal .atas button{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:13px; }
+  .cek{ display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink); margin:8px 12px 0 0; font-weight:500; }
+  .cek input{ width:18px; height:18px; accent-color:var(--olive); }
+  .ringkas{ margin:10px 0 16px; }
+  .ringkas .t{ font-weight:650; margin-bottom:6px; }
+  .bar{ display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0; }
+  .bar .lbl{ flex:0 0 46%; } .bar .trk{ flex:1; height:10px; background:var(--cream-2); border-radius:6px; overflow:hidden; }
+  .bar .fill{ height:100%; background:var(--olive); } .bar .n{ flex:0 0 64px; text-align:right; color:var(--soft); }
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td{ text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .st-Sudah{ color:var(--ok); font-weight:700; } .st-Belum{ color:var(--soft); } .st-Kedaluwarsa{ color:var(--danger); }
+  .teks-jawab{ font-size:13px; padding:6px 0; border-bottom:1px solid var(--line); }
+  #qrCanvas{ width:100%; max-width:360px; display:block; margin:0 auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .versi{ text-align:center; font-size:11px; color:var(--soft); margin-top:20px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-header.png" alt="Jeda">
+  <div><p class="eyebrow">KOPI KELAPA JEDA</p><h1>Jeda Survei</h1></div>
+  <div class="kanan"><button id="keluarBtn" style="display:none">Keluar</button></div>
+</header>
+<main>
+  <!-- PIN -->
+  <section class="screen active" id="pinScreen">
+    <div class="card">
+      <label for="pinInput">PIN Owner</label>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="PIN Owner">
+      <button class="btn primary full" id="pinBtn" style="margin-top:12px">Masuk</button>
+      <p class="status" id="pinMsg"></p>
+    </div>
+  </section>
+
+  <!-- DAFTAR FORM -->
+  <section class="screen" id="listScreen">
+    <button class="btn primary full" id="baruBtn" style="margin-bottom:12px">+ Buat Form Baru</button>
+    <div id="formList"></div>
+    <p class="status" id="listMsg"></p>
+  </section>
+
+  <!-- EDITOR -->
+  <section class="screen" id="editScreen">
+    <div class="card">
+      <label>Judul survei</label><input type="text" id="eJudul">
+      <label>Deskripsi (muncul di atas pertanyaan)</label><textarea id="eDeskripsi"></textarea>
+      <label>Hadiah untuk responden</label><input type="text" id="eHadiah" placeholder="Contoh: Gratis 1 Soft Cookies (min. beli 1 cup)">
+      <label>Pesan terima kasih (muncul bersama kode)</label><textarea id="ePesan" style="min-height:54px"></textarea>
+      <div class="row">
+        <div><label>Kuota responden (0 = tanpa batas)</label><input type="number" id="eKuota" min="0" inputmode="numeric"></div>
+        <div><label>Kode berlaku (hari, 0 = selamanya)</label><input type="number" id="eBerlaku" min="0" inputmode="numeric"></div>
+      </div>
+      <label class="cek" style="margin-top:14px"><input type="checkbox" id="eAktif"> Survei aktif (bisa diisi responden)</label>
+    </div>
+    <div class="card">
+      <p style="margin:0; font-weight:700">Pertanyaan</p>
+      <p class="meta" style="margin:4px 0 0">Nomor WhatsApp selalu ditanyakan otomatis di akhir form.</p>
+      <div id="soalList"></div>
+      <button class="btn full" id="tambahSoalBtn">+ Tambah Pertanyaan</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="batalEditBtn">Batal</button>
+      <button class="btn primary" id="simpanBtn">Simpan Form</button>
+    </div>
+    <p class="status" id="editMsg"></p>
+  </section>
+
+  <!-- QR -->
+  <section class="screen" id="qrScreen">
+    <div class="card">
+      <canvas id="qrCanvas"></canvas>
+      <p class="meta" style="text-align:center; word-break:break-all; margin-top:12px" id="qrLink"></p>
+      <div class="row">
+        <button class="btn primary" id="unduhQrBtn">⬇️ Unduh QR</button>
+        <button class="btn" id="shareQrBtn">📤 Bagikan</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="salinLinkBtn">📋 Salin Link</button>
+        <button class="btn" id="bukaLinkBtn">👀 Coba Isi</button>
+      </div>
+      <p class="status" id="qrMsg"></p>
+    </div>
+    <button class="btn full" data-kembali>← Kembali</button>
+  </section>
+
+  <!-- HASIL -->
+  <section class="screen" id="hasilScreen">
+    <div class="card">
+      <h3 style="margin:0" id="hJudul"></h3>
+      <p class="meta" id="hMeta"></p>
+      <div class="row"><button class="btn kecil" id="csvBtn">⬇️ Unduh CSV (Excel)</button><button class="btn kecil" id="muatUlangBtn">🔄 Muat ulang</button></div>
+    </div>
+    <div class="card"><p style="margin:0 0 6px; font-weight:700">Ringkasan Jawaban</p><div id="hRingkas"></div></div>
+    <div class="card">
+      <p style="margin:0 0 6px; font-weight:700">Kode & Klaim</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Waktu</th><th>Kode</th><th>WhatsApp</th><th>Status</th></tr></thead><tbody id="hTabel"></tbody></table></div>
+    </div>
+    <button class="btn full" data-kembali>← Kembali</button>
+  </section>
+  <p class="versi" id="versi"></p>
+</main>
+
+<script src="qrcode.js"></script>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
+const APP_VERSION = "2026-12-26-survei-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+$("versi").textContent = APP_VERSION;
+let PIN = ""; try{ PIN = localStorage.getItem("jedaSurveiPin") || ""; }catch(e){}
+let FORMS = [], EDIT = null, HASIL = null, QR_FORM = null;
+
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); window.scrollTo(0, 0); }
+document.querySelectorAll("[data-kembali]").forEach(b => b.addEventListener("click", () => { show("listScreen"); muatForms(); }));
+async function apiGet(params){
+  const r = await fetch(SCRIPT_URL + "?" + new URLSearchParams(Object.assign({ pin: PIN }, params)));
+  const d = await r.json(); if(d.status !== "ok") throw new Error(d.message || "Gagal"); return d;
+}
+async function apiPost(body){
+  const r = await fetch(SCRIPT_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: PIN }, body)) });
+  const d = await r.json(); if(d.status !== "ok") throw new Error(d.message || "Gagal"); return d;
+}
+const linkIsi = id => new URL("isi.html?f=" + encodeURIComponent(id), location.href).href;
+
+// ---------- PIN ----------
+async function masuk(pin){
+  PIN = pin;
+  $("pinMsg").textContent = "Memeriksa…"; $("pinMsg").className = "status";
+  try{
+    const d = await apiGet({ action:"listSurveiForm" });
+    try{ localStorage.setItem("jedaSurveiPin", pin); }catch(e){}
+    FORMS = d.forms; renderForms(); show("listScreen"); $("keluarBtn").style.display = "";
+  }catch(e){ $("pinMsg").textContent = e.message === "PIN salah" ? "PIN salah" : "Gagal: " + e.message; $("pinMsg").className = "status err"; PIN = ""; }
+}
+$("pinBtn").addEventListener("click", () => masuk($("pinInput").value.trim()));
+$("pinInput").addEventListener("keydown", e => { if(e.key === "Enter") masuk($("pinInput").value.trim()); });
+$("keluarBtn").addEventListener("click", () => { try{ localStorage.removeItem("jedaSurveiPin"); }catch(e){} PIN = ""; $("keluarBtn").style.display = "none"; show("pinScreen"); });
+if(PIN) masuk(PIN);
+
+// ---------- Daftar form ----------
+async function muatForms(){
+  $("listMsg").textContent = "Memuat…";
+  try{ FORMS = (await apiGet({ action:"listSurveiForm" })).forms; renderForms(); $("listMsg").textContent = ""; }
+  catch(e){ $("listMsg").textContent = "Gagal memuat: " + e.message; $("listMsg").className = "status err"; }
+}
+function renderForms(){
+  if(!FORMS.length){ $("formList").innerHTML = '<div class="card meta" style="text-align:center">Belum ada form. Tekan "Buat Form Baru".</div>'; return; }
+  $("formList").innerHTML = FORMS.slice().reverse().map(f => `
+    <div class="card form-item">
+      <h3>${esc(f.judul)}</h3>
+      <span class="badge ${f.aktif ? "on" : "off"}">${f.aktif ? "AKTIF" : "DITUTUP"}</span>
+      <p class="meta">${f.jumlahJawaban}${f.kuota ? " / " + f.kuota : ""} responden · ${f.jumlahKlaim} sudah klaim · ${f.pertanyaan.length} pertanyaan${f.hadiah ? "<br>🎁 " + esc(f.hadiah) : ""}</p>
+      <div class="row">
+        <button class="btn kecil" data-aksi="qr" data-id="${esc(f.id)}">QR Code</button>
+        <button class="btn kecil" data-aksi="hasil" data-id="${esc(f.id)}">Hasil</button>
+        <button class="btn kecil" data-aksi="edit" data-id="${esc(f.id)}">Ubah</button>
+        <button class="btn kecil" data-aksi="salin" data-id="${esc(f.id)}">Duplikat</button>
+      </div>
+    </div>`).join("");
+  $("formList").querySelectorAll("button[data-aksi]").forEach(b => b.addEventListener("click", () => {
+    const f = FORMS.find(x => x.id === b.dataset.id);
+    if(b.dataset.aksi === "edit") bukaEditor(f);
+    if(b.dataset.aksi === "salin") bukaEditor(Object.assign(JSON.parse(JSON.stringify(f)), { id:"", judul: f.judul + " (salinan)", aktif:false }));
+    if(b.dataset.aksi === "qr") bukaQr(f);
+    if(b.dataset.aksi === "hasil") bukaHasil(f.id);
+  }));
+}
+
+// ---------- Editor ----------
+$("baruBtn").addEventListener("click", () => bukaEditor({ id:"", judul:"", deskripsi:"", hadiah:"", pesan:"Terima kasih kak! 🙏 Tunjukkan kode ini ke rider Jeda untuk klaim hadiahnya ya 🥥☕", kuota:0, berlakuHari:14, aktif:true,
+  pertanyaan:[{ teks:"", tipe:"pilihan", opsi:[], lainnya:false, wajib:true }] }));
+function bukaEditor(f){
+  EDIT = JSON.parse(JSON.stringify(f));
+  $("eJudul").value = EDIT.judul; $("eDeskripsi").value = EDIT.deskripsi || ""; $("eHadiah").value = EDIT.hadiah || "";
+  $("ePesan").value = EDIT.pesan || ""; $("eKuota").value = EDIT.kuota || 0; $("eBerlaku").value = EDIT.berlakuHari || 0; $("eAktif").checked = EDIT.aktif !== false;
+  $("editMsg").textContent = ""; renderSoalEditor(); show("editScreen");
+}
+function bacaSoalDariLayar(){
+  EDIT.pertanyaan = [...document.querySelectorAll("#soalList .soal")].map(el => ({
+    id: el.dataset.id || undefined,
+    teks: el.querySelector(".sTeks").value.trim(), tipe: el.querySelector(".sTipe").value,
+    opsi: el.querySelector(".sOpsi").value.split("\n").map(x => x.trim()).filter(Boolean),
+    lainnya: el.querySelector(".sLain").checked, wajib: el.querySelector(".sWajib").checked
+  }));
+}
+function renderSoalEditor(){
+  $("soalList").innerHTML = EDIT.pertanyaan.map((q, i) => `
+    <div class="soal" data-id="${esc(q.id || "")}">
+      <div class="atas"><span class="no">${i + 1}.</span><span style="flex:1"></span>
+        <button data-g="naik" data-i="${i}" ${i === 0 ? "disabled" : ""}>↑</button><button data-g="turun" data-i="${i}" ${i === EDIT.pertanyaan.length - 1 ? "disabled" : ""}>↓</button><button data-g="hapus" data-i="${i}" style="color:var(--danger)">Hapus</button></div>
+      <input type="text" class="sTeks" placeholder="Tulis pertanyaan" value="${esc(q.teks)}">
+      <label>Jenis jawaban</label>
+      <select class="sTipe">
+        <option value="pilihan" ${q.tipe === "pilihan" ? "selected" : ""}>Pilihan ganda (pilih 1)</option>
+        <option value="centang" ${q.tipe === "centang" ? "selected" : ""}>Kotak centang (boleh lebih dari 1)</option>
+        <option value="singkat" ${q.tipe === "singkat" ? "selected" : ""}>Jawaban singkat</option>
+        <option value="paragraf" ${q.tipe === "paragraf" ? "selected" : ""}>Paragraf</option>
+      </select>
+      <div class="opsiWrap" style="${q.tipe === "pilihan" || q.tipe === "centang" ? "" : "display:none"}">
+        <label>Pilihan jawaban (1 baris = 1 pilihan)</label>
+        <textarea class="sOpsi">${esc((q.opsi || []).join("\n"))}</textarea>
+      </div>
+      <div class="row" style="flex:none">
+        <label class="cek lainWrap" style="flex:none; ${q.tipe === "pilihan" || q.tipe === "centang" ? "" : "display:none"}"><input type="checkbox" class="sLain" ${q.lainnya ? "checked" : ""}> Ada "Lainnya"</label>
+        <label class="cek" style="flex:none"><input type="checkbox" class="sWajib" ${q.wajib !== false ? "checked" : ""}> Wajib diisi</label>
+      </div>
+    </div>`).join("");
+  $("soalList").querySelectorAll(".sTipe").forEach(sel => sel.addEventListener("change", () => {
+    const pil = sel.value === "pilihan" || sel.value === "centang", box = sel.closest(".soal");
+    box.querySelector(".opsiWrap").style.display = pil ? "" : "none"; box.querySelector(".lainWrap").style.display = pil ? "" : "none";
+  }));
+  $("soalList").querySelectorAll("button[data-g]").forEach(b => b.addEventListener("click", () => {
+    bacaSoalDariLayar(); const i = +b.dataset.i, p = EDIT.pertanyaan;
+    if(b.dataset.g === "hapus"){ if(!confirm("Hapus pertanyaan " + (i + 1) + "?")) return; p.splice(i, 1); }
+    if(b.dataset.g === "naik" && i > 0) [p[i - 1], p[i]] = [p[i], p[i - 1]];
+    if(b.dataset.g === "turun" && i < p.length - 1) [p[i + 1], p[i]] = [p[i], p[i + 1]];
+    renderSoalEditor();
+  }));
+}
+$("tambahSoalBtn").addEventListener("click", () => { bacaSoalDariLayar(); EDIT.pertanyaan.push({ teks:"", tipe:"pilihan", opsi:[], lainnya:false, wajib:true }); renderSoalEditor();
+  const s = document.querySelectorAll("#soalList .soal"); s[s.length - 1].querySelector(".sTeks").focus(); });
+$("batalEditBtn").addEventListener("click", () => show("listScreen"));
+$("simpanBtn").addEventListener("click", async () => {
+  bacaSoalDariLayar();
+  const form = Object.assign({}, EDIT, { judul: $("eJudul").value.trim(), deskripsi: $("eDeskripsi").value.trim(), hadiah: $("eHadiah").value.trim(),
+    pesan: $("ePesan").value.trim(), kuota: +$("eKuota").value || 0, berlakuHari: +$("eBerlaku").value || 0, aktif: $("eAktif").checked,
+    pertanyaan: EDIT.pertanyaan.filter(q => q.teks) });
+  const msg = $("editMsg"); msg.className = "status";
+  if(!form.judul){ msg.textContent = "Judul wajib diisi"; msg.className = "status err"; return; }
+  const kosongOpsi = form.pertanyaan.find(q => (q.tipe === "pilihan" || q.tipe === "centang") && !q.opsi.length);
+  if(kosongOpsi){ msg.textContent = "Pertanyaan \"" + kosongOpsi.teks + "\" belum punya pilihan jawaban"; msg.className = "status err"; return; }
+  if(!form.pertanyaan.length){ msg.textContent = "Minimal 1 pertanyaan"; msg.className = "status err"; return; }
+  $("simpanBtn").disabled = true; msg.textContent = "Menyimpan…";
+  try{ await apiPost({ action:"simpanSurveiForm", form }); msg.textContent = "Tersimpan ✓"; msg.className = "status ok"; await muatForms(); show("listScreen"); }
+  catch(e){ msg.textContent = "Gagal: " + e.message; msg.className = "status err"; }
+  finally{ $("simpanBtn").disabled = false; }
+});
+
+// ---------- QR (digambar di canvas: kartu siap cetak) ----------
+function gambarKartuQr(f){
+  const link = linkIsi(f.id);
+  const qr = qrcode(0, "M"); qr.addData(link); qr.make();
+  const n = qr.getModuleCount();
+  const W = 1181, H = 1476; // 10 x 12,5 cm @300 dpi
+  const c = $("qrCanvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), F = '-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  x.fillStyle = "#4E6119"; x.fillRect(0, 0, W, H);
+  const pad = 70, kx = pad, ky = 260, kw = W - pad * 2, kh = 980;
+  x.fillStyle = "#fff"; x.beginPath(); if(x.roundRect) x.roundRect(kx, ky, kw, kh, 40); else x.rect(kx, ky, kw, kh); x.fill();
+  x.textAlign = "center"; x.fillStyle = "#fff";
+  x.font = `800 74px ${F}`; x.fillText("Scan & isi survei", W / 2, 130);
+  x.font = `500 40px ${F}`; x.fillText("±1 menit, dapat kode hadiah 🎁", W / 2, 200);
+  const qs = 760, cell = Math.floor(qs / (n + 8)), size = cell * (n + 8), ox = Math.round((W - size) / 2), oy = ky + 50;
+  x.fillStyle = "#fff"; x.fillRect(ox, oy, size, size);
+  x.fillStyle = "#1E2610";
+  for(let r = 0; r < n; r++) for(let col = 0; col < n; col++) if(qr.isDark(r, col)) x.fillRect(ox + (col + 4) * cell, oy + (r + 4) * cell, cell, cell);
+  x.fillStyle = "#3B4A12"; x.font = `700 44px ${F}`;
+  const hadiah = f.hadiah ? "🎁 " + f.hadiah : "Hadiah untuk kamu";
+  bungkusTeks(x, hadiah, W / 2, oy + size + 60, kw - 80, 54, 2);
+  x.fillStyle = "#fff"; x.font = `600 38px ${F}`; x.fillText("Kopi Kelapa Jeda", W / 2, H - 110);
+  x.font = `400 30px ${F}`; x.fillText("IG @kopikelapa.jeda · TikTok @jeda.co", W / 2, H - 60);
+  return link;
+}
+function bungkusTeks(x, teks, cx, y, maxW, lh, maxBaris){
+  const kata = teks.split(" "); let baris = "", n = 0;
+  for(let i = 0; i < kata.length; i++){
+    const coba = baris ? baris + " " + kata[i] : kata[i];
+    if(x.measureText(coba).width > maxW && baris){ x.fillText(baris, cx, y + n * lh); n++; baris = kata[i]; if(n >= maxBaris - 1){ baris = kata.slice(i).join(" "); break; } }
+    else baris = coba;
+  }
+  x.fillText(baris, cx, y + n * lh);
+}
+function bukaQr(f){
+  QR_FORM = f; const link = gambarKartuQr(f);
+  $("qrLink").textContent = link; $("qrMsg").textContent = f.aktif ? "" : "⚠️ Survei ini masih DITUTUP. Aktifkan dulu lewat Ubah supaya bisa diisi.";
+  $("qrMsg").className = f.aktif ? "status" : "status err"; show("qrScreen");
+}
+const namaFileQr = () => "qr-survei-" + QR_FORM.id + ".png";
+const blobQr = () => new Promise(res => $("qrCanvas").toBlob(res, "image/png"));
+$("unduhQrBtn").addEventListener("click", async () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(await blobQr()); a.download = namaFileQr(); document.body.appendChild(a); a.click(); a.remove();
+});
+$("shareQrBtn").addEventListener("click", async () => {
+  const link = linkIsi(QR_FORM.id), teks = "Isi survei Kopi Kelapa Jeda ±1 menit & dapat kode hadiah 🎁\n" + link;
+  try{
+    const file = new File([await blobQr()], namaFileQr(), { type:"image/png" });
+    if(navigator.canShare && navigator.canShare({ files:[file] })) return await navigator.share({ files:[file], text: teks });
+    if(navigator.share) return await navigator.share({ text: teks });
+  }catch(e){ if(e && e.name === "AbortError") return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(teks), "_blank");
+});
+$("salinLinkBtn").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(linkIsi(QR_FORM.id)); $("qrMsg").textContent = "Link tersalin ✓"; $("qrMsg").className = "status ok"; }
+  catch(e){ $("qrMsg").textContent = linkIsi(QR_FORM.id); }
+});
+$("bukaLinkBtn").addEventListener("click", () => window.open(linkIsi(QR_FORM.id), "_blank"));
+
+// ---------- Hasil ----------
+async function bukaHasil(id){
+  show("hasilScreen"); $("hJudul").textContent = "Memuat…"; $("hRingkas").innerHTML = ""; $("hTabel").innerHTML = "";
+  try{ HASIL = await apiGet({ action:"getSurveiHasil", id }); renderHasil(); }
+  catch(e){ $("hJudul").textContent = "Gagal: " + e.message; }
+}
+$("muatUlangBtn").addEventListener("click", () => HASIL && bukaHasil(HASIL.form.id));
+function renderHasil(){
+  const f = HASIL.form, rows = HASIL.rows, n = rows.length;
+  const klaim = rows.filter(r => r.status === "Sudah diklaim").length;
+  $("hJudul").textContent = f.judul;
+  $("hMeta").textContent = `${n}${f.kuota ? " / " + f.kuota : ""} responden · ${klaim} sudah klaim · ${n - klaim} belum`;
+  $("hRingkas").innerHTML = !n ? '<p class="meta">Belum ada jawaban.</p>' : f.pertanyaan.map((q, i) => {
+    const vals = rows.map(r => r.jawaban[q.id]).filter(v => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length));
+    if(q.tipe === "singkat" || q.tipe === "paragraf"){
+      return `<div class="ringkas"><div class="t">${i + 1}. ${esc(q.teks)} <span class="meta">(${vals.length} jawaban)</span></div>` +
+        (vals.length ? vals.slice(-30).reverse().map(v => `<div class="teks-jawab">${esc(v)}</div>`).join("") : '<p class="meta">Belum ada.</p>') + "</div>";
+    }
+    const hit = {}; q.opsi.forEach(o => hit[o] = 0); let lain = 0;
+    vals.forEach(v => (Array.isArray(v) ? v : [v]).forEach(x => { if(hit[x] !== undefined) hit[x]++; else lain++; }));
+    const baris = Object.entries(hit); if(q.lainnya || lain) baris.push(["Lainnya", lain]);
+    const dasar = vals.length || 1;
+    return `<div class="ringkas"><div class="t">${i + 1}. ${esc(q.teks)} <span class="meta">(${vals.length} jawab)</span></div>` +
+      baris.map(([o, c]) => `<div class="bar"><span class="lbl">${esc(o)}</span><span class="trk"><span class="fill" style="display:block; width:${Math.round(c / dasar * 100)}%"></span></span><span class="n">${c} · ${Math.round(c / dasar * 100)}%</span></div>`).join("") + "</div>";
+  }).join("");
+  $("hTabel").innerHTML = rows.slice().reverse().map(r => `<tr><td>${esc(r.waktu)}</td><td><b>${esc(r.kode)}</b></td><td>${esc(r.wa)}</td>
+    <td class="st-${esc(r.status.split(" ")[0])}">${esc(r.status)}${r.riderKlaim ? "<br><span class='meta'>" + esc(r.riderKlaim) + " · " + esc(r.waktuKlaim) + "</span>" : ""}</td></tr>`).join("") ||
+    '<tr><td colspan="4" class="meta">Belum ada.</td></tr>';
+}
+$("csvBtn").addEventListener("click", () => {
+  if(!HASIL) return;
+  const f = HASIL.form, q = f.pertanyaan;
+  const sel = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const head = ["Waktu", "Kode", "No WhatsApp", "Status Klaim", "Rider Klaim", "Waktu Klaim"].concat(q.map(x => x.teks));
+  const lines = [head.map(sel).join(";")].concat(HASIL.rows.map(r => [r.waktu, r.kode, r.wa, r.status, r.riderKlaim, r.waktuKlaim]
+    .concat(q.map(x => { const v = r.jawaban[x.id]; return Array.isArray(v) ? v.join(", ") : v; })).map(sel).join(";")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "hasil-survei-" + f.id + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+});
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).catch(() => {});
+</script>
+</body>
+</html>
