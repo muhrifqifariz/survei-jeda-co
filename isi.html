@@ -78,6 +78,7 @@
       <input type="tel" id="wa" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 0812xxxxxxx">
     </div>
     <button class="kirim" type="submit" id="kirimBtn">Kirim & Dapatkan Kode 🎁</button>
+    <p class="kecil" id="syarat" style="text-align:center; margin:10px 0 0"></p>
     <p class="msg" id="msg"></p>
   </form>
 
@@ -87,10 +88,11 @@
       <p id="pesanTk" style="margin:6px 0 0; font-weight:600"></p>
       <div class="kode" id="kode">JD-XXXXX</div>
       <p class="hadiah" id="hadiah"></p>
+      <p id="mulai" style="display:none; margin:10px 0 4px; padding:10px 12px; border-radius:10px; background:#FFF4DC; color:#7A4A00; font-weight:700"></p>
       <p class="kecil" id="berlaku"></p>
       <p class="kecil" id="sudahIsiNote" style="display:none">Kamu sudah mengisi survei ini sebelumnya. Ini kode kamu.</p>
       <button class="btn2" type="button" id="salinBtn">📋 Salin kode</button>
-      <p class="kecil" style="margin-top:14px">Simpan kode ini (screenshot boleh). Tunjukkan ke rider Jeda saat beli. Kode hanya bisa dipakai 1 kali.</p>
+      <p class="kecil" style="margin-top:14px">Simpan kode ini (screenshot boleh). <span id="saatPakai"></span> Kode hanya bisa dipakai 1 kali.</p>
     </div>
   </div>
 </main>
@@ -119,13 +121,18 @@ const DEVICE = idPerangkat();
 const kunciLokal = "jedaSurvei:" + formId;
 
 function tglPendek(t){ return t ? new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" }) : ""; }
+function tglHari(t){ return t ? new Date(t + "T00:00:00").toLocaleDateString("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) : ""; }
 function tampilSelesai(r, sudah){
   $("formSurvei").style.display = "none"; $("loading").style.display = "none";
   $("selesai").style.display = "";
   $("kode").textContent = r.kode;
   $("hadiah").textContent = r.hadiah ? "🎁 " + r.hadiah : "";
   $("pesanTk").textContent = r.pesan || "Terima kasih kak! Tunjukkan kode ini ke rider Jeda ya 🥥☕";
-  $("berlaku").textContent = r.berlakuSampai ? "Berlaku sampai " + tglPendek(r.berlakuSampai) : "";
+  const belumAktif = r.berlakuMulai && r.berlakuMulai > new Date().toLocaleDateString("en-CA");
+  $("mulai").style.display = belumAktif ? "" : "none";
+  $("mulai").textContent = belumAktif ? "Bisa dipakai mulai " + tglHari(r.berlakuMulai) : "";
+  $("berlaku").textContent = r.berlakuSampai ? "Berlaku sampai " + tglHari(r.berlakuSampai) : "";
+  $("saatPakai").textContent = belumAktif ? "Kode belum bisa dipakai hari ini. Tunjukkan ke rider Jeda mulai tanggal di atas." : "Tunjukkan ke rider Jeda saat beli.";
   $("sudahIsiNote").style.display = sudah ? "" : "none";
   window.scrollTo(0, 0);
 }
@@ -135,6 +142,8 @@ function renderSoal(){
   $("judul").textContent = FORM.judul;
   document.title = FORM.judul;
   $("deskripsi").textContent = FORM.deskripsi || "";
+  { const a = FORM.aktifSetelah || 0, h = FORM.berlakuHari || 0;
+    $("syarat").textContent = a ? "Kode hadiah bisa dipakai mulai " + (a === 1 ? "besok" : a + " hari lagi") + (h ? ", berlaku " + h + " hari." : ".") : h ? "Kode hadiah berlaku " + h + " hari." : ""; }
   $("daftarSoal").innerHTML = FORM.pertanyaan.map((q, i) => {
     const wajib = q.wajib ? ' <span class="wajib">*</span>' : "";
     let isi = "";

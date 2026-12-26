@@ -160,7 +160,10 @@
       <label>Pesan terima kasih (muncul bersama kode)</label><textarea id="ePesan" style="min-height:54px"></textarea>
       <div class="row">
         <div><label>Kuota responden (0 = tanpa batas)</label><input type="number" id="eKuota" min="0" inputmode="numeric"></div>
-        <div><label>Kode berlaku (hari, 0 = selamanya)</label><input type="number" id="eBerlaku" min="0" inputmode="numeric"></div>
+        <div><label>Masa berlaku kode (hari, 0 = selamanya)</label><input type="number" id="eBerlaku" min="0" inputmode="numeric"></div>
+      </div>
+      <div>
+        <div><label for="eMulai">Kode mulai bisa dipakai</label><select id="eMulai"><option value="0">Langsung hari itu</option><option value="1">Besoknya</option><option value="2">2 hari kemudian</option><option value="3">3 hari kemudian</option><option value="7">7 hari kemudian</option></select></div>
       </div>
       <label class="cek" style="margin-top:14px"><input type="checkbox" id="eAktif"> Survei aktif (bisa diisi responden)</label>
     </div>
@@ -212,7 +215,7 @@
       <div class="card">
         <div class="alat" style="margin-top:0">
           <input type="text" id="cari" placeholder="Cari kode, nomor WA, atau isi jawaban" aria-label="Cari jawaban">
-          <select id="saringStatus" aria-label="Saring status kode"><option value="">Semua status</option><option>Belum diklaim</option><option>Sudah diklaim</option><option>Kedaluwarsa</option></select>
+          <select id="saringStatus" aria-label="Saring status kode"><option value="">Semua status</option><option>Belum diklaim</option><option>Belum aktif</option><option>Sudah diklaim</option><option>Kedaluwarsa</option></select>
         </div>
         <p class="meta" id="inqJumlah" style="margin:10px 0 0"></p>
       </div>
@@ -226,7 +229,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-sosmed-v9";
+const APP_VERSION = "2026-12-26-kupon-besok-v10";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -316,12 +319,12 @@ function renderForms(){
 }
 
 // ---------- Editor ----------
-$("baruBtn").addEventListener("click", () => bukaEditor({ id:"", judul:"", deskripsi:"", hadiah:"", pesan:"Terima kasih kak! 🙏 Tunjukkan kode ini ke rider Jeda untuk klaim hadiahnya ya 🥥☕", kuota:0, berlakuHari:14, aktif:true,
+$("baruBtn").addEventListener("click", () => bukaEditor({ id:"", judul:"", deskripsi:"", hadiah:"", pesan:"Terima kasih kak! 🙏 Tunjukkan kode ini ke rider Jeda untuk klaim hadiahnya ya 🥥☕", kuota:0, berlakuHari:7, aktifSetelah:1, aktif:true,
   pertanyaan:[{ teks:"", tipe:"pilihan", opsi:[], lainnya:false, wajib:true }] }));
 function bukaEditor(f){
   EDIT = JSON.parse(JSON.stringify(f));
   $("eJudul").value = EDIT.judul; $("eDeskripsi").value = EDIT.deskripsi || ""; $("eHadiah").value = EDIT.hadiah || "";
-  $("ePesan").value = EDIT.pesan || ""; $("eKuota").value = EDIT.kuota || 0; $("eBerlaku").value = EDIT.berlakuHari || 0; $("eAktif").checked = EDIT.aktif !== false;
+  $("ePesan").value = EDIT.pesan || ""; $("eKuota").value = EDIT.kuota || 0; $("eBerlaku").value = EDIT.berlakuHari || 0; { const n = String(EDIT.aktifSetelah || 0), m = $("eMulai"); if(![...m.options].some(o => o.value === n)) m.add(new Option(n + " hari kemudian", n)); m.value = n; } $("eAktif").checked = EDIT.aktif !== false;
   $("editMsg").textContent = ""; renderSoalEditor(); show("editScreen");
 }
 function bacaSoalDariLayar(){
@@ -372,7 +375,7 @@ $("batalEditBtn").addEventListener("click", () => show("listScreen"));
 $("simpanBtn").addEventListener("click", async () => {
   bacaSoalDariLayar();
   const form = Object.assign({}, EDIT, { judul: $("eJudul").value.trim(), deskripsi: $("eDeskripsi").value.trim(), hadiah: $("eHadiah").value.trim(),
-    pesan: $("ePesan").value.trim(), kuota: +$("eKuota").value || 0, berlakuHari: +$("eBerlaku").value || 0, aktif: $("eAktif").checked,
+    pesan: $("ePesan").value.trim(), kuota: +$("eKuota").value || 0, berlakuHari: +$("eBerlaku").value || 0, aktifSetelah: EDIT.aktifSetelah === undefined && $("eMulai").value === "0" ? undefined : +$("eMulai").value, aktif: $("eAktif").checked,
     pertanyaan: EDIT.pertanyaan.filter(q => q.teks) });
   const msg = $("editMsg"); msg.className = "status";
   if(!form.judul){ msg.textContent = "Judul wajib diisi"; msg.className = "status err"; return; }
@@ -405,10 +408,18 @@ function gambarKartuQr(f){
   for(let r = 0; r < n; r++) for(let col = 0; col < n; col++) if(qr.isDark(r, col)) x.fillRect(ox + (col + 4) * cell, oy + (r + 4) * cell, cell, cell);
   x.fillStyle = "#3B4A12"; x.font = `700 44px ${F}`;
   const hadiah = f.hadiah ? "🎁 " + f.hadiah : "Hadiah untuk kamu";
-  bungkusTeks(x, hadiah, W / 2, oy + size + 60, kw - 80, 54, 2);
+  bungkusTeks(x, hadiah, W / 2, oy + size + (teksSyarat(f) ? 36 : 60), kw - 80, 54, 2);
+  const syarat = teksSyarat(f);
+  if(syarat){ x.fillStyle = "#4E6119"; x.font = `500 32px ${F}`; x.fillText(syarat, W / 2, ky + kh - 38); }
   x.fillStyle = "#fff"; x.font = `600 38px ${F}`; x.fillText("Kopi Kelapa Jeda", W / 2, H - 110);
   x.font = `400 30px ${F}`; x.fillText("Instagram, Threads & TikTok: @kopikelapa.jeda", W / 2, H - 60);
   return link;
+}
+// Contoh: "Kode bisa dipakai besoknya, berlaku 7 hari"
+function teksSyarat(f){
+  const a = f.aktifSetelah || 0, h = f.berlakuHari || 0;
+  if(!a && !h) return "";
+  return a ? "Kode bisa dipakai " + (a === 1 ? "besoknya" : a + " hari kemudian") + (h ? ", berlaku " + h + " hari" : "") : "Kode berlaku " + h + " hari";
 }
 function bungkusTeks(x, teks, cx, y, maxW, lh, maxBaris){
   const kata = teks.split(" "); let baris = "", n = 0;
@@ -644,7 +655,7 @@ function renderInq(){
   const rows = barisTersaring().filter(r => (!st || r.status === st) && (!kata || (r.kode + " " + r.wa + " " + r.riderKlaim + " " + Object.values(r.jawaban).map(teks).join(" ")).toLowerCase().includes(kata) || (angka.length > 3 && /^[\d\s+-]+$/.test(kata) && r.wa.includes(angka)))).reverse();
   $("inqJumlah").textContent = `${rows.length} dari ${HASIL.rows.length} jawaban. Tekan satu baris untuk melihat isinya.`;
   $("inqList").innerHTML = rows.map(r => `<details class="card r" data-kode="${esc(r.kode)}"><summary><span class="kiri"><span class="kd">${esc(r.kode)}</span><br><span class="meta">${esc(r.wa)}, ${esc(r.waktu)}</span></span><span class="st st-${esc(r.status.split(" ")[0])}">${esc(r.status)}</span></summary>
-    <div class="isi"><dl>${r.riderKlaim ? `<dt>Diklaim</dt><dd>${esc(r.waktuKlaim)}, oleh ${esc(r.riderKlaim)}</dd>` : ""}${r.berlakuSampai ? `<dt>Kode berlaku sampai</dt><dd>${esc(r.berlakuSampai)}</dd>` : ""}${qs.map(q => `<dt>${esc(pendek(q.teks))}</dt><dd>${esc(teks(r.jawaban[q.id])) || "-"}</dd>`).join("")}</dl>
+    <div class="isi"><dl>${r.riderKlaim ? `<dt>Diklaim</dt><dd>${esc(r.waktuKlaim)}, oleh ${esc(r.riderKlaim)}</dd>` : ""}${r.berlakuMulai ? `<dt>Kode bisa dipakai mulai</dt><dd>${esc(r.berlakuMulai)}</dd>` : ""}${r.berlakuSampai ? `<dt>Kode berlaku sampai</dt><dd>${esc(r.berlakuSampai)}</dd>` : ""}${qs.map(q => `<dt>${esc(pendek(q.teks))}</dt><dd>${esc(teks(r.jawaban[q.id])) || "-"}</dd>`).join("")}</dl>
     <button class="btn bahaya full" data-hapus="${esc(r.kode)}" style="margin-top:16px">Hapus jawaban ini</button></div></details>`).join("") || `<div class="card" style="text-align:center">${HASIL.rows.length ? "Tidak ada jawaban yang cocok." : "Belum ada jawaban."}</div>`;
   $("inqList").querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => hapusJawaban(b)));
 }
