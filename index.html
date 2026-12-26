@@ -11,87 +11,109 @@
 <style>
   :root{ --olive:#4E6119; --olive-dark:#3B4A12; --cream:#F6F1E6; --cream-2:#ECE5D3; --ink:#2A2E22; --soft:#646B57; --line:#D9D1BC; --danger:#B42318; --ok:#2F6B1F; }
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--cream); color:var(--ink); font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:15px; line-height:1.45; }
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:calc(15px * var(--fs, 1)); line-height:1.45; }
   header{ background:var(--olive); color:#fff; padding:16px 18px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
   header img{ height:38px; }
-  header .eyebrow{ font-size:11px; letter-spacing:1.5px; opacity:.85; margin:0; }
-  header h1{ margin:0; font-size:20px; }
-  header .kanan{ margin-left:auto; }
-  header button{ background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:9px; padding:8px 12px; font-size:13px; font-weight:600; }
+  header .eyebrow{ font-size:calc(11px * var(--fs, 1)); letter-spacing:1.5px; opacity:.85; margin:0; }
+  header h1{ margin:0; font-size:calc(20px * var(--fs, 1)); }
+  header .kanan{ margin-left:auto; display:flex; gap:8px; }
+  #ukuranPanel{ position:absolute; right:12px; top:calc(100% + 6px); width:min(300px, calc(100vw - 24px)); background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:0 8px 24px rgba(42,46,34,.18); }
+  #ukuranPanel[hidden]{ display:none; }
+  .ubar{ display:flex; align-items:center; gap:6px; margin-bottom:10px; } .ubar span{ flex:1; font-size:calc(14px * var(--fs, 1)); font-weight:600; } .ubar output{ width:48px; text-align:center; font-size:calc(14px * var(--fs, 1)); font-variant-numeric:tabular-nums; }
+  header .ubar button{ width:46px; height:42px; padding:0; font-size:calc(17px * var(--fs, 1)); } header #ukuranPanel button{ background:var(--cream); color:var(--olive-dark); border:1px solid var(--line); } header #ukuranPanel button:disabled{ opacity:.4; } header #ukuranReset{ width:100%; padding:10px; }
+  header button{ background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:9px; padding:8px 12px; font-size:calc(13px * var(--fs, 1)); font-weight:600; }
   main{ max-width:640px; margin:0 auto; padding:16px 14px 60px; }
   .screen{ display:none; } .screen.active{ display:block; }
   .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 12px; }
-  label{ display:block; font-size:12.5px; color:var(--soft); margin:12px 0 5px; font-weight:600; }
-  input[type=text], input[type=number], input[type=password], textarea, select{ width:100%; padding:10px 11px; font-size:15px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; }
+  label{ display:block; font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:12px 0 5px; font-weight:600; }
+  input[type=text], input[type=number], input[type=password], textarea, select{ width:100%; padding:10px 11px; font-size:calc(15px * var(--fs, 1)); border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; }
   textarea{ min-height:70px; resize:vertical; }
   input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--olive); }
   button{ font-family:inherit; cursor:pointer; }
-  .btn{ padding:11px 14px; border-radius:10px; border:1.5px solid var(--olive); background:#fff; color:var(--olive-dark); font-weight:650; font-size:14px; }
+  .btn{ padding:11px 14px; border-radius:10px; border:1.5px solid var(--olive); background:#fff; color:var(--olive-dark); font-weight:650; font-size:calc(14px * var(--fs, 1)); }
   .btn.primary{ background:var(--olive); color:#fff; }
   .btn.full{ width:100%; }
-  .btn.kecil{ padding:7px 10px; font-size:13px; }
+  .btn.kecil{ padding:7px 10px; font-size:calc(13px * var(--fs, 1)); }
   .btn.bahaya{ border-color:var(--danger); color:var(--danger); }
   .row{ display:flex; gap:8px; flex-wrap:wrap; }
   .row > *{ flex:1; }
-  .status{ text-align:center; min-height:18px; font-size:13px; margin:8px 0; color:var(--soft); }
+  .status{ text-align:center; min-height:18px; font-size:calc(13px * var(--fs, 1)); margin:8px 0; color:var(--soft); }
   .status.err{ color:var(--danger); font-weight:600; } .status.ok{ color:var(--ok); font-weight:600; }
-  .form-item h3{ margin:0 0 4px; font-size:16px; }
-  .badge{ display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px; }
+  .form-item h3{ margin:0 0 4px; font-size:calc(16px * var(--fs, 1)); }
+  .badge{ display:inline-block; font-size:calc(11.5px * var(--fs, 1)); font-weight:700; padding:2px 8px; border-radius:20px; }
   .badge.on{ background:#E3EDCF; color:var(--olive-dark); } .badge.off{ background:#EEE; color:#777; }
-  .meta{ font-size:12.5px; color:var(--soft); margin:6px 0 10px; }
+  .meta{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:6px 0 10px; }
   .soal{ border:1.5px solid var(--line); border-radius:12px; padding:12px; margin:10px 0; background:#FCFAF4; }
   .soal .atas{ display:flex; gap:6px; align-items:center; margin-bottom:6px; }
   .soal .no{ font-weight:800; color:var(--olive-dark); min-width:22px; }
-  .soal .atas button{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:13px; }
-  .cek{ display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink); margin:8px 12px 0 0; font-weight:500; }
+  .soal .atas button{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:calc(13px * var(--fs, 1)); }
+  .cek{ display:flex; align-items:center; gap:6px; font-size:calc(13px * var(--fs, 1)); color:var(--ink); margin:8px 12px 0 0; font-weight:500; }
   .cek input{ width:18px; height:18px; accent-color:var(--olive); }
-  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table{ width:100%; border-collapse:collapse; font-size:calc(12.5px * var(--fs, 1)); }
   th, td{ text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
   .st-Sudah{ color:var(--ok); font-weight:700; } .st-Belum{ color:var(--soft); } .st-Kedaluwarsa{ color:var(--danger); }
-  .teks-jawab{ font-size:13px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .teks-jawab{ font-size:calc(13px * var(--fs, 1)); padding:6px 0; border-bottom:1px solid var(--line); }
   #qrCanvas{ width:100%; max-width:360px; display:block; margin:0 auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
   main.lebar{ max-width:1080px; }
+  .lompat{ position:sticky; top:var(--atas, 68px); z-index:3; display:flex; gap:7px; overflow-x:auto; background:var(--cream); margin:0 -14px 10px; padding:8px 14px; scrollbar-width:none; } .lompat::-webkit-scrollbar{ display:none; } .lompat[hidden]{ display:none; }
+  .lompat button{ flex:none; padding:9px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--olive-dark); font-size:calc(14px * var(--fs, 1)); font-weight:600; }
+  h2.bag{ scroll-margin-top:calc(var(--atas, 68px) + 62px); }
+  .konteks summary{ cursor:pointer; font-weight:650; } .konteks[open] summary{ margin-bottom:12px; }
   .tabs{ display:flex; gap:4px; background:var(--cream-2); padding:4px; border-radius:12px; margin:0 0 12px; }
-  .tabs button{ flex:1; padding:11px; border:none; border-radius:9px; background:transparent; font-size:15px; font-weight:650; color:var(--soft); }
+  .tabs button{ flex:1; padding:11px; border:none; border-radius:9px; background:transparent; font-size:calc(15px * var(--fs, 1)); font-weight:650; color:var(--soft); }
   .tabs button.on{ background:#fff; color:var(--olive-dark); }
   .alat{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
   .alat select, .alat input{ flex:1 1 180px; width:auto; min-width:0; }
-  .peringatan{ background:#FFF4DC; border:1px solid #E3C887; border-radius:12px; padding:11px 14px; margin:0 0 12px; font-size:14px; }
+  .peringatan{ background:#FFF4DC; border:1px solid #E3C887; border-radius:12px; padding:11px 14px; margin:0 0 12px; font-size:calc(14px * var(--fs, 1)); }
   .tiga{ display:grid; gap:10px; }
   .tiga > div{ background:var(--cream); border-radius:10px; padding:12px 14px; }
-  .tiga b.k{ display:block; font-size:13px; color:var(--olive-dark); margin-bottom:3px; }
+  .tiga b.k{ display:block; font-size:calc(13px * var(--fs, 1)); color:var(--olive-dark); margin-bottom:3px; }
   .tiga p{ margin:0; white-space:pre-line; }
   .tiles{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:0 0 12px; }
   .tile{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
-  .tile .v{ font-size:27px; font-weight:750; line-height:1.15; } .tile .l{ font-size:13px; color:var(--soft); }
-  h2.bag{ font-size:18px; margin:22px 0 3px; } p.sub{ margin:0 0 10px; color:var(--soft); font-size:13.5px; }
+  .tile .v{ font-size:calc(27px * var(--fs, 1)); font-weight:750; line-height:1.15; } .tile .l{ font-size:calc(13px * var(--fs, 1)); color:var(--soft); }
+  h2.bag{ font-size:calc(18px * var(--fs, 1)); margin:22px 0 3px; } p.sub{ margin:0 0 10px; color:var(--soft); font-size:calc(13.5px * var(--fs, 1)); }
   .kisi{ display:grid; gap:12px; } .kisi .card{ margin:0; min-width:0; }
-  .temuan .apa{ font-size:17px; font-weight:700; line-height:1.35; margin:0 0 7px; }
-  .temuan .arti{ margin:0; font-size:14px; } .temuan .topik{ font-size:12.5px; color:var(--soft); margin:0 0 4px; }
-  .g .t{ font-weight:650; margin:0 0 2px; } .g .ket{ font-size:12.5px; color:var(--soft); margin:0 0 10px; }
-  .g .b{ margin:9px 0; } .g .b .teks{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; margin-bottom:3px; }
+  .temuan .apa{ font-size:calc(17px * var(--fs, 1)); font-weight:700; line-height:1.35; margin:0 0 7px; }
+  .temuan .arti{ margin:0; font-size:calc(14px * var(--fs, 1)); } .temuan .topik{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:0 0 4px; }
+  .g .t{ font-weight:650; margin:0 0 2px; } .g .ket{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:0 0 10px; }
+  .g .b{ margin:9px 0; } .g .b .teks{ display:flex; justify-content:space-between; gap:12px; font-size:calc(13.5px * var(--fs, 1)); margin-bottom:3px; }
   .g .b .teks span:last-child{ white-space:nowrap; font-variant-numeric:tabular-nums; }
   .g .b.top .teks{ font-weight:700; }
   .g .rel{ height:9px; background:#F3EEE0; border-radius:0 4px 4px 0; } .g .isi{ height:100%; background:#A9B38A; border-radius:0 4px 4px 0; }
   .g .b.top .isi{ background:var(--olive); }
-  .silang{ overflow-x:auto; } .silang table{ font-size:13px; border-collapse:separate; border-spacing:2px; } .silang th{ border:none; font-weight:600; min-width:76px; vertical-align:bottom; }
+  .silang{ overflow-x:auto; } .silang table{ font-size:calc(13px * var(--fs, 1)); border-collapse:separate; border-spacing:2px; } .silang th{ border:none; font-weight:600; min-width:76px; vertical-align:bottom; }
   .silang td{ border:none; text-align:center; border-radius:4px; padding:9px 6px; font-variant-numeric:tabular-nums; } .silang tbody th{ min-width:112px; }
   .r{ padding:0; overflow:hidden; } .r summary{ list-style:none; cursor:pointer; padding:13px 15px; display:flex; gap:10px; align-items:center; }
-  .r summary::-webkit-details-marker{ display:none; } .r summary .kiri{ flex:1; min-width:0; } .r .kd{ font-weight:750; font-size:16px; letter-spacing:.5px; }
+  .r summary::-webkit-details-marker{ display:none; } .r summary .kiri{ flex:1; min-width:0; } .r .kd{ font-weight:750; font-size:calc(16px * var(--fs, 1)); letter-spacing:.5px; }
   .r summary::after{ content:"▾"; color:var(--soft); } .r[open] summary::after{ content:"▴"; }
-  .r .isi{ border-top:1px solid var(--line); padding:4px 15px 15px; } .r dl{ margin:0; } .r dt{ font-size:12.5px; color:var(--soft); margin-top:10px; } .r dd{ margin:1px 0 0; font-weight:600; overflow-wrap:anywhere; }
-  .st{ font-size:12.5px; }
+  .r .isi{ border-top:1px solid var(--line); padding:4px 15px 15px; } .r dl{ margin:0; } .r dt{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin-top:10px; } .r dd{ margin:1px 0 0; font-weight:600; overflow-wrap:anywhere; }
+  .st{ font-size:calc(12.5px * var(--fs, 1)); }
   button:focus-visible, summary:focus-visible, select:focus-visible{ outline:3px solid #A9B38A; outline-offset:2px; }
-  @media (max-width:480px){ .silang table{ font-size:12px; } .silang th{ min-width:52px; padding:6px 2px; } .silang tbody th{ min-width:78px; } .silang td{ padding:8px 2px; } }
+  @media (max-width:759px){
+    header{ padding:10px 14px; } header img{ height:32px; } header .eyebrow{ display:none; } header h1{ font-size:18px; white-space:nowrap; } header button{ font-size:13px; }
+    main{ padding:12px 12px 48px; } .lompat{ margin:0 -12px 8px; padding:8px 12px; }
+    input[type=text], input[type=number], input[type=password], textarea, select{ font-size:calc(16px * var(--fs, 1)); }
+    #hasilScreen > .card .alat select{ flex:1 1 100%; } #hasilScreen > .card .alat .btn{ flex:1; }
+    .card{ padding:14px; } .konteks{ padding:12px 14px; } .tiles{ gap:8px; } .tile{ padding:10px 13px; } .tile .v{ font-size:calc(24px * var(--fs, 1)); }
+    .kisi.daftar{ gap:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 14px; } .kisi.daftar .card{ border:none; border-radius:0; padding:13px 0; background:none; } .kisi.daftar .card + .card{ border-top:1px solid var(--line); }
+    .temuan .apa{ font-size:calc(16px * var(--fs, 1)); margin-bottom:4px; } h2.bag{ margin-top:20px; } .g .b{ margin:7px 0; }
+  }
+  @media (max-width:480px){ .silang table{ font-size:calc(12px * var(--fs, 1)); } .silang th{ min-width:52px; padding:6px 2px; } .silang tbody th{ min-width:78px; } .silang td{ padding:8px 2px; white-space:nowrap; } }
   @media (min-width:760px){ .tiga{ grid-template-columns:repeat(3, 1fr); } .tiles{ grid-template-columns:repeat(4, 1fr); } .kisi{ grid-template-columns:repeat(2, 1fr); } }
-  .versi{ text-align:center; font-size:11px; color:var(--soft); margin-top:20px; }
+  .versi{ text-align:center; font-size:calc(11px * var(--fs, 1)); color:var(--soft); margin-top:20px; }
 </style>
 </head>
 <body>
 <header>
   <img src="logo-header.png" alt="Jeda">
   <div><p class="eyebrow">KOPI KELAPA JEDA</p><h1>Jeda Survei</h1></div>
-  <div class="kanan"><button id="keluarBtn" style="display:none">Keluar</button></div>
+  <div class="kanan"><button id="ukuranBtn" aria-expanded="false" aria-controls="ukuranPanel" aria-label="Ukuran huruf dan zoom">Aa</button><button id="keluarBtn" style="display:none">Keluar</button></div>
+  <div id="ukuranPanel" hidden>
+    <div class="ubar"><span>Ukuran huruf</span><button data-uk="fs" data-d="-1" aria-label="Kecilkan huruf">A−</button><output id="fsVal">100%</output><button data-uk="fs" data-d="1" aria-label="Besarkan huruf">A+</button></div>
+    <div class="ubar"><span>Zoom</span><button data-uk="zoom" data-d="-1" aria-label="Perkecil tampilan">−</button><output id="zoomVal">100%</output><button data-uk="zoom" data-d="1" aria-label="Perbesar tampilan">+</button></div>
+    <button id="ukuranReset">Kembali ke ukuran awal</button>
+  </div>
 </header>
 <main>
   <!-- PIN -->
@@ -159,7 +181,7 @@
   <section class="screen" id="hasilScreen">
     <button class="btn kecil" data-kembali style="margin-bottom:10px">← Daftar form</button>
     <div class="card">
-      <h3 style="margin:0; font-size:18px" id="hJudul"></h3>
+      <h3 style="margin:0; font-size:calc(18px * var(--fs, 1))" id="hJudul"></h3>
       <div class="alat">
         <select id="saring" aria-label="Saring responden"></select>
         <button class="btn kecil" id="muatUlangBtn">Muat ulang</button>
@@ -186,7 +208,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-dashboard-inquiry-v2";
+const APP_VERSION = "2026-12-26-tampilan-hp-v3";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -204,6 +226,28 @@ async function apiPost(body){
   const d = await r.json(); if(d.status !== "ok") throw new Error(d.message || "Gagal"); return d;
 }
 const linkIsi = id => new URL("isi.html?f=" + encodeURIComponent(id), location.href).href;
+
+// ---------- Ukuran huruf & zoom (diingat di HP ini) ----------
+const SKALA = [70, 80, 90, 100, 110, 120, 135, 150];
+let UK = { fs:100, zoom:100 };
+try{ const u = JSON.parse(localStorage.getItem("jedaSurveiUkuran") || "{}"); ["fs", "zoom"].forEach(k => { if(SKALA.includes(u[k])) UK[k] = u[k]; }); }catch(e){}
+function terapkanUkuran(){
+  const r = document.documentElement.style;
+  r.setProperty("--fs", UK.fs / 100); document.querySelector("main").style.zoom = UK.zoom / 100;
+  r.setProperty("--atas", document.querySelector("header").offsetHeight / (UK.zoom / 100) + "px");
+  ["fs", "zoom"].forEach(k => { $(k + "Val").textContent = UK[k] + "%"; });
+  document.querySelectorAll("[data-uk]").forEach(b => { b.disabled = SKALA[SKALA.indexOf(UK[b.dataset.uk]) + +b.dataset.d] === undefined; });
+}
+function simpanUkuran(){ terapkanUkuran(); try{ localStorage.setItem("jedaSurveiUkuran", JSON.stringify(UK)); }catch(e){} }
+document.querySelectorAll("[data-uk]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.uk; UK[k] = SKALA[SKALA.indexOf(UK[k]) + +b.dataset.d] || UK[k]; simpanUkuran(); }));
+$("ukuranReset").addEventListener("click", () => { UK = { fs:100, zoom:100 }; simpanUkuran(); });
+function bukaUkuran(b){ $("ukuranPanel").hidden = !b; $("ukuranBtn").setAttribute("aria-expanded", b); }
+$("ukuranBtn").addEventListener("click", () => bukaUkuran($("ukuranPanel").hidden));
+document.addEventListener("click", e => { if(!e.target.closest("header")) bukaUkuran(false); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") bukaUkuran(false); });
+window.addEventListener("resize", terapkanUkuran);
+document.querySelector("header img").addEventListener("load", terapkanUkuran);
+terapkanUkuran();
 
 // ---------- PIN ----------
 async function masuk(pin){
@@ -384,6 +428,7 @@ $("bukaLinkBtn").addEventListener("click", () => window.open(linkIsi(QR_FORM.id)
 
 // ---------- Hasil: data bersama utk Dashboard & Inquiry ----------
 const TARGET = 30;
+let KONTEKS_BUKA = window.innerWidth >= 760;
 let TAB = "dash", SILANG = { a:"", b:"" };
 function setTab(t){
   TAB = t; $("panelDash").style.display = t === "dash" ? "" : "none"; $("panelInq").style.display = t === "inq" ? "" : "none";
@@ -485,8 +530,8 @@ function ujiCookies(rows){
   else if(p < .2 || buruk) sinyal = "Dugaan melemah. Evaluasi rasa, harga, atau berhenti jual.";
   else if(p >= .4 && promo) sinyal = "Dugaan menguat. Produknya layak lanjut, yang kurang promosinya.";
   else sinyal = "Hasilnya campuran. Cocokkan dengan penjualan cookies dan produk dibuang.";
-  return `<h2 class="bag">Uji dugaan: Soft Cookies</h2><p class="sub">Dugaan ditulis dulu, baru dicek dengan jawaban.</p>
-    <div class="card"><p style="font-size:17px; font-weight:700; margin:0 0 12px">Dugaan: Soft Cookies layak lanjut, hanya banyak yang belum tahu.</p>
+  return `<h2 class="bag" id="sCookies">Uji dugaan: Soft Cookies</h2><p class="sub">Dugaan ditulis dulu, baru dicek dengan jawaban.</p>
+    <div class="card"><p style="font-size:calc(17px * var(--fs, 1)); font-weight:700; margin:0 0 12px">Dugaan: Soft Cookies layak lanjut, hanya banyak yang belum tahu.</p>
     <div class="tiga"><div><b class="k">Pernah beli</b><p>${pernah} dari ${h.n} orang (${persen(pernah, h.n)}). Batas aman 40%.</p></div>
     <div><b class="k">Alasan jarang atau belum beli</b><p>${alasan ? esc(gabung(alasan.nama)) + " (" + alasan.c + " orang)" : "Belum ada alasan yang masuk."}</p></div>
     <div><b class="k">Sinyal saat ini</b><p>${esc(sinyal)}</p></div></div></div>`;
@@ -513,8 +558,8 @@ function tabelSilang(rows){
     const grup = rows.filter(r => nilai(r, A).includes(a) && nilai(r, B).length), hb = new Map(hitung(B, grup).baris);
     return `<tr><th>${esc(a)}<br><span class="meta">${grup.length} orang</span></th>` + kolom.map(k => {
       const c = hb.get(k) || 0, p = grup.length ? c / grup.length : 0;
-      return `<td style="background:${c ? `rgba(78,97,25,${(p > .5 ? .8 + p * .2 : .08 + p * .8).toFixed(2)})` : "#FAF7EE"}; color:${p > .5 ? "#fff" : "var(--ink)"}">${c ? persen(c, grup.length) + `<br><span style="font-size:12px">${c} orang</span>` : "0"}</td>`; }).join("") + "</tr>"; }).join("");
-  return `<h2 class="bag">Bandingkan kelompok</h2><p class="sub">Makin gelap, makin banyak yang memilih di baris itu.</p><div class="card">
+      return `<td style="background:${c ? `rgba(78,97,25,${(p > .5 ? .8 + p * .2 : .08 + p * .8).toFixed(2)})` : "#FAF7EE"}; color:${p > .5 ? "#fff" : "var(--ink)"}">${c ? persen(c, grup.length) + `<br><span style="font-size:calc(12px * var(--fs, 1))">${c} orang</span>` : "0"}</td>`; }).join("") + "</tr>"; }).join("");
+  return `<h2 class="bag" id="sBanding">Bandingkan kelompok</h2><p class="sub">Makin gelap, makin banyak yang memilih di baris itu.</p><div class="card">
     <div class="alat" style="margin:0 0 10px"><select id="silangA" aria-label="Kelompok (baris)">${opsi(SILANG.a)}</select><select id="silangB" aria-label="Jawaban (kolom)">${opsi(SILANG.b)}</select></div>
     ${A === B ? '<p class="meta">Pilih dua pertanyaan yang berbeda.</p>' : `<div class="silang"><table><thead><tr><th></th>${kolom.map(k => `<th style="text-align:center">${esc(k)}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`}</div>`;
 }
@@ -526,9 +571,9 @@ function renderDash(){
   const hariIni = new Date().toLocaleDateString("en-CA"), baru = rows.filter(r => r.waktu.slice(0, 10) === hariIni).length;
   const blok = (k, l) => `<div><b class="k">${l}</b><p>${esc(isiC(k)) || '<span class="meta">Belum diisi</span>'}</p></div>`;
   const qLok = cariSoal(/beli.*lokasi|lokasi.*beli/i);
-  let html = `<div class="card"><div class="tiga">${blok("masalah", "Masalah")}${blok("pertanyaan", "Pertanyaan utama")}${blok("tujuan", "Tujuan")}</div>
+  let html = `<nav class="lompat" aria-label="Lompat ke bagian" id="lompat"></nav><details class="card konteks" id="konteks" ${KONTEKS_BUKA ? "open" : ""}><summary>Masalah, pertanyaan, dan tujuan</summary><div class="tiga">${blok("masalah", "Masalah")}${blok("pertanyaan", "Pertanyaan utama")}${blok("tujuan", "Tujuan")}</div>
     <button class="btn kecil" id="ubahCatatanBtn" style="margin-top:10px">Ubah teks ini</button>
-    <div id="editCatatan" style="display:none"><label for="cMasalah">Masalah</label><textarea id="cMasalah">${esc(isiC("masalah"))}</textarea><label for="cPertanyaan">Pertanyaan utama</label><textarea id="cPertanyaan">${esc(isiC("pertanyaan"))}</textarea><label for="cTujuan">Tujuan</label><textarea id="cTujuan">${esc(isiC("tujuan"))}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan</button></div><p class="status" data-catatan-msg style="margin:0; min-height:0"></p></div>`;
+    <div id="editCatatan" style="display:none"><label for="cMasalah">Masalah</label><textarea id="cMasalah">${esc(isiC("masalah"))}</textarea><label for="cPertanyaan">Pertanyaan utama</label><textarea id="cPertanyaan">${esc(isiC("pertanyaan"))}</textarea><label for="cTujuan">Tujuan</label><textarea id="cTujuan">${esc(isiC("tujuan"))}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan</button></div><p class="status" data-catatan-msg style="margin:0; min-height:0"></p></details>`;
   if(!semua){ out.innerHTML = html + '<div class="card" style="text-align:center">Belum ada jawaban. Bagikan QR-nya, hasil akan muncul di sini.</div>'; pasangDash(); return; }
   if(n < TARGET) html += `<div class="peringatan"><b>Baru ${n} jawaban${$("saring").value ? " di kelompok ini" : ""}.</b> Anggap sebagai sinyal awal. Tunggu minimal ${TARGET} jawaban sebelum mengambil keputusan.</div>`;
   html += `<div class="tiles"><div class="tile"><div class="v">${n}</div><div class="l">${$("saring").value ? "responden dari " + semua : "responden" + (HASIL.form.kuota ? " dari kuota " + HASIL.form.kuota : "")}</div></div>
@@ -536,18 +581,23 @@ function renderDash(){
     <div class="tile"><div class="v">${klaim}</div><div class="l">hadiah diklaim (${persen(klaim, n)})</div></div>
     <div class="tile"><div class="v">${Math.max(0, TARGET - n)}</div><div class="l">jawaban lagi menuju ${TARGET}</div></div></div>`;
   const t = temuan(rows);
-  if(t.length) html += `<h2 class="bag">Temuan dan artinya</h2><p class="sub">Dibuat otomatis dari jawaban terbanyak.</p><div class="kisi">` + t.map(x => `<div class="card temuan"><p class="topik">${esc(x.topik)}</p><p class="apa">${esc(x.apa)}</p>${x.arti ? `<p class="arti">${esc(x.arti)}</p>` : ""}</div>`).join("") + "</div>";
-  html += `<h2 class="bag">Langkah berikutnya</h2><p class="sub">Tulis keputusan Anda setelah membaca temuan di atas.</p><div class="card"><textarea id="cLangkah" aria-label="Langkah berikutnya" placeholder="Contoh: mulai Senin, gerobak VBI buka jam 06.00">${esc(c.langkah || "")}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan langkah</button><p class="status" data-catatan-msg style="margin:6px 0 0; min-height:0"></p></div>`;
+  if(t.length) html += `<h2 class="bag" id="sTemuan">Temuan dan artinya</h2><p class="sub">Dibuat otomatis dari jawaban terbanyak.</p><div class="kisi daftar">` + t.map(x => `<div class="card temuan"><p class="topik">${esc(x.topik)}</p><p class="apa">${esc(x.apa)}</p>${x.arti ? `<p class="arti">${esc(x.arti)}</p>` : ""}</div>`).join("") + "</div>";
+  html += `<h2 class="bag" id="sLangkah">Langkah berikutnya</h2><p class="sub">Tulis keputusan Anda setelah membaca temuan di atas.</p><div class="card"><textarea id="cLangkah" aria-label="Langkah berikutnya" placeholder="Contoh: mulai Senin, gerobak VBI buka jam 06.00">${esc(c.langkah || "")}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan langkah</button><p class="status" data-catatan-msg style="margin:6px 0 0; min-height:0"></p></div>`;
   html += ujiCookies(rows) + tabelSilang(rows);
-  html += `<h2 class="bag">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna hijau tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
+  html += `<h2 class="bag" id="sGrafik">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna hijau tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
     if(q.tipe === "pilihan" || q.tipe === "centang") return grafik(q, rows);
     const v = rows.map(r => r.jawaban[q.id]).filter(Boolean).reverse();
     return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${v.length} orang menjawab</p>` + (v.slice(0, 50).map(x => `<div class="teks-jawab">${esc(x)}</div>`).join("") || '<p class="meta">Belum ada jawaban.</p>') + "</div>"; }).join("") + "</div>";
-  if(qLok && !$("saring").value) html += `<h2 class="bag">Target per lokasi</h2><p class="sub">Minimal ${TARGET} jawaban per lokasi supaya bisa dibandingkan.</p><div class="card g">` + hitung(qLok, rows).baris.filter(b => b[0] !== "Lainnya" || b[1]).map(([o, k]) => `<div class="b top"><div class="teks"><span>${esc(o)}</span><span>${k} dari ${TARGET}</span></div><div class="rel"><div class="isi" style="width:${Math.min(100, k / TARGET * 100)}%"></div></div></div>`).join("") + "</div>";
+  if(qLok && !$("saring").value) html += `<h2 class="bag" id="sLokasi">Target per lokasi</h2><p class="sub">Minimal ${TARGET} jawaban per lokasi supaya bisa dibandingkan.</p><div class="card g">` + hitung(qLok, rows).baris.filter(b => b[0] !== "Lainnya" || b[1]).map(([o, k]) => `<div class="b top"><div class="teks"><span>${esc(o)}</span><span>${k} dari ${TARGET}</span></div><div class="rel"><div class="isi" style="width:${Math.min(100, k / TARGET * 100)}%"></div></div></div>`).join("") + "</div>";
   const draf = $("cLangkah") ? $("cLangkah").value : null; // jangan hilangkan tulisan yang belum disimpan
   out.innerHTML = html; if(draf) $("cLangkah").value = draf; pasangDash();
 }
+const BAGIAN = [["sTemuan", "Temuan"], ["sLangkah", "Langkah"], ["sCookies", "Cookies"], ["sBanding", "Bandingkan"], ["sGrafik", "Grafik"], ["sLokasi", "Lokasi"]];
 function pasangDash(){
+  $("konteks").addEventListener("toggle", () => { KONTEKS_BUKA = $("konteks").open; });
+  const ada = BAGIAN.filter(b => $(b[0]));
+  $("lompat").innerHTML = ada.map(b => `<button type="button" data-ke="${b[0]}">${b[1]}</button>`).join(""); $("lompat").hidden = !ada.length;
+  $("lompat").querySelectorAll("button").forEach(b => b.addEventListener("click", () => $(b.dataset.ke).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" })));
   $("ubahCatatanBtn").addEventListener("click", () => { const e = $("editCatatan"); e.style.display = e.style.display === "none" ? "" : "none"; });
   [["silangA", "a"], ["silangB", "b"]].forEach(([id, k]) => { const el = $(id); if(el) el.addEventListener("change", () => { SILANG[k] = el.value; const y = window.scrollY; renderDash(); window.scrollTo(0, y); }); });
   document.querySelectorAll("[data-simpan-catatan]").forEach(b => b.addEventListener("click", async () => {
