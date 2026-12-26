@@ -45,16 +45,45 @@
   .soal .atas button{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:13px; }
   .cek{ display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink); margin:8px 12px 0 0; font-weight:500; }
   .cek input{ width:18px; height:18px; accent-color:var(--olive); }
-  .ringkas{ margin:10px 0 16px; }
-  .ringkas .t{ font-weight:650; margin-bottom:6px; }
-  .bar{ display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0; }
-  .bar .lbl{ flex:0 0 46%; } .bar .trk{ flex:1; height:10px; background:var(--cream-2); border-radius:6px; overflow:hidden; }
-  .bar .fill{ height:100%; background:var(--olive); } .bar .n{ flex:0 0 64px; text-align:right; color:var(--soft); }
   table{ width:100%; border-collapse:collapse; font-size:12.5px; }
   th, td{ text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
   .st-Sudah{ color:var(--ok); font-weight:700; } .st-Belum{ color:var(--soft); } .st-Kedaluwarsa{ color:var(--danger); }
   .teks-jawab{ font-size:13px; padding:6px 0; border-bottom:1px solid var(--line); }
   #qrCanvas{ width:100%; max-width:360px; display:block; margin:0 auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  main.lebar{ max-width:1080px; }
+  .tabs{ display:flex; gap:4px; background:var(--cream-2); padding:4px; border-radius:12px; margin:0 0 12px; }
+  .tabs button{ flex:1; padding:11px; border:none; border-radius:9px; background:transparent; font-size:15px; font-weight:650; color:var(--soft); }
+  .tabs button.on{ background:#fff; color:var(--olive-dark); }
+  .alat{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .alat select, .alat input{ flex:1 1 180px; width:auto; min-width:0; }
+  .peringatan{ background:#FFF4DC; border:1px solid #E3C887; border-radius:12px; padding:11px 14px; margin:0 0 12px; font-size:14px; }
+  .tiga{ display:grid; gap:10px; }
+  .tiga > div{ background:var(--cream); border-radius:10px; padding:12px 14px; }
+  .tiga b.k{ display:block; font-size:13px; color:var(--olive-dark); margin-bottom:3px; }
+  .tiga p{ margin:0; white-space:pre-line; }
+  .tiles{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:0 0 12px; }
+  .tile{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
+  .tile .v{ font-size:27px; font-weight:750; line-height:1.15; } .tile .l{ font-size:13px; color:var(--soft); }
+  h2.bag{ font-size:18px; margin:22px 0 3px; } p.sub{ margin:0 0 10px; color:var(--soft); font-size:13.5px; }
+  .kisi{ display:grid; gap:12px; } .kisi .card{ margin:0; min-width:0; }
+  .temuan .apa{ font-size:17px; font-weight:700; line-height:1.35; margin:0 0 7px; }
+  .temuan .arti{ margin:0; font-size:14px; } .temuan .topik{ font-size:12.5px; color:var(--soft); margin:0 0 4px; }
+  .g .t{ font-weight:650; margin:0 0 2px; } .g .ket{ font-size:12.5px; color:var(--soft); margin:0 0 10px; }
+  .g .b{ margin:9px 0; } .g .b .teks{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; margin-bottom:3px; }
+  .g .b .teks span:last-child{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .g .b.top .teks{ font-weight:700; }
+  .g .rel{ height:9px; background:#F3EEE0; border-radius:0 4px 4px 0; } .g .isi{ height:100%; background:#A9B38A; border-radius:0 4px 4px 0; }
+  .g .b.top .isi{ background:var(--olive); }
+  .silang{ overflow-x:auto; } .silang table{ font-size:13px; border-collapse:separate; border-spacing:2px; } .silang th{ border:none; font-weight:600; min-width:76px; vertical-align:bottom; }
+  .silang td{ border:none; text-align:center; border-radius:4px; padding:9px 6px; font-variant-numeric:tabular-nums; } .silang tbody th{ min-width:112px; }
+  .r{ padding:0; overflow:hidden; } .r summary{ list-style:none; cursor:pointer; padding:13px 15px; display:flex; gap:10px; align-items:center; }
+  .r summary::-webkit-details-marker{ display:none; } .r summary .kiri{ flex:1; min-width:0; } .r .kd{ font-weight:750; font-size:16px; letter-spacing:.5px; }
+  .r summary::after{ content:"▾"; color:var(--soft); } .r[open] summary::after{ content:"▴"; }
+  .r .isi{ border-top:1px solid var(--line); padding:4px 15px 15px; } .r dl{ margin:0; } .r dt{ font-size:12.5px; color:var(--soft); margin-top:10px; } .r dd{ margin:1px 0 0; font-weight:600; overflow-wrap:anywhere; }
+  .st{ font-size:12.5px; }
+  button:focus-visible, summary:focus-visible, select:focus-visible{ outline:3px solid #A9B38A; outline-offset:2px; }
+  @media (max-width:480px){ .silang table{ font-size:12px; } .silang th{ min-width:52px; padding:6px 2px; } .silang tbody th{ min-width:78px; } .silang td{ padding:8px 2px; } }
+  @media (min-width:760px){ .tiga{ grid-template-columns:repeat(3, 1fr); } .tiles{ grid-template-columns:repeat(4, 1fr); } .kisi{ grid-template-columns:repeat(2, 1fr); } }
   .versi{ text-align:center; font-size:11px; color:var(--soft); margin-top:20px; }
 </style>
 </head>
@@ -126,19 +155,30 @@
     <button class="btn full" data-kembali>← Kembali</button>
   </section>
 
-  <!-- HASIL -->
+  <!-- HASIL: Dashboard + Inquiry -->
   <section class="screen" id="hasilScreen">
+    <button class="btn kecil" data-kembali style="margin-bottom:10px">← Daftar form</button>
     <div class="card">
-      <h3 style="margin:0" id="hJudul"></h3>
-      <p class="meta" id="hMeta"></p>
-      <div class="row"><button class="btn kecil" id="csvBtn">⬇️ Unduh CSV (Excel)</button><button class="btn kecil" id="muatUlangBtn">🔄 Muat ulang</button></div>
+      <h3 style="margin:0; font-size:18px" id="hJudul"></h3>
+      <div class="alat">
+        <select id="saring" aria-label="Saring responden"></select>
+        <button class="btn kecil" id="muatUlangBtn">Muat ulang</button>
+        <button class="btn kecil" id="csvBtn">Unduh Excel (CSV)</button>
+      </div>
     </div>
-    <div class="card"><p style="margin:0 0 6px; font-weight:700">Ringkasan Jawaban</p><div id="hRingkas"></div></div>
-    <div class="card">
-      <p style="margin:0 0 6px; font-weight:700">Kode & Klaim</p>
-      <div style="overflow-x:auto"><table><thead><tr><th>Waktu</th><th>Kode</th><th>WhatsApp</th><th>Status</th></tr></thead><tbody id="hTabel"></tbody></table></div>
+    <div class="tabs" role="tablist"><button id="tabDash" role="tab">Dashboard</button><button id="tabInq" role="tab">Inquiry</button></div>
+    <div id="panelDash"></div>
+    <div id="panelInq">
+      <div class="card">
+        <div class="alat" style="margin-top:0">
+          <input type="text" id="cari" placeholder="Cari kode, nomor WA, atau isi jawaban" aria-label="Cari jawaban">
+          <select id="saringStatus" aria-label="Saring status kode"><option value="">Semua status</option><option>Belum diklaim</option><option>Sudah diklaim</option><option>Kedaluwarsa</option></select>
+        </div>
+        <p class="meta" id="inqJumlah" style="margin:10px 0 0"></p>
+      </div>
+      <p class="status" id="inqMsg" role="status"></p>
+      <div id="inqList"></div>
     </div>
-    <button class="btn full" data-kembali>← Kembali</button>
   </section>
   <p class="versi" id="versi"></p>
 </main>
@@ -146,14 +186,14 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-survei-v1";
+const APP_VERSION = "2026-12-26-dashboard-inquiry-v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
 let PIN = ""; try{ PIN = localStorage.getItem("jedaSurveiPin") || ""; }catch(e){}
 let FORMS = [], EDIT = null, HASIL = null, QR_FORM = null;
 
-function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); window.scrollTo(0, 0); }
+function show(id){ document.querySelector("main").classList.toggle("lebar", id === "hasilScreen"); document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); window.scrollTo(0, 0); }
 document.querySelectorAll("[data-kembali]").forEach(b => b.addEventListener("click", () => { show("listScreen"); muatForms(); }));
 async function apiGet(params){
   const r = await fetch(SCRIPT_URL + "?" + new URLSearchParams(Object.assign({ pin: PIN }, params)));
@@ -194,8 +234,11 @@ function renderForms(){
       <span class="badge ${f.aktif ? "on" : "off"}">${f.aktif ? "AKTIF" : "DITUTUP"}</span>
       <p class="meta">${f.jumlahJawaban}${f.kuota ? " / " + f.kuota : ""} responden · ${f.jumlahKlaim} sudah klaim · ${f.pertanyaan.length} pertanyaan${f.hadiah ? "<br>🎁 " + esc(f.hadiah) : ""}</p>
       <div class="row">
-        <button class="btn kecil" data-aksi="qr" data-id="${esc(f.id)}">QR Code</button>
-        <button class="btn kecil" data-aksi="hasil" data-id="${esc(f.id)}">Hasil</button>
+        <button class="btn kecil" data-aksi="qr" data-id="${esc(f.id)}">QR</button>
+        <button class="btn kecil primary" data-aksi="dash" data-id="${esc(f.id)}">Dashboard</button>
+        <button class="btn kecil" data-aksi="inq" data-id="${esc(f.id)}">Inquiry</button>
+      </div>
+      <div class="row" style="margin-top:8px">
         <button class="btn kecil" data-aksi="edit" data-id="${esc(f.id)}">Ubah</button>
         <button class="btn kecil" data-aksi="salin" data-id="${esc(f.id)}">Duplikat</button>
       </div>
@@ -205,7 +248,8 @@ function renderForms(){
     if(b.dataset.aksi === "edit") bukaEditor(f);
     if(b.dataset.aksi === "salin") bukaEditor(Object.assign(JSON.parse(JSON.stringify(f)), { id:"", judul: f.judul + " (salinan)", aktif:false }));
     if(b.dataset.aksi === "qr") bukaQr(f);
-    if(b.dataset.aksi === "hasil") bukaHasil(f.id);
+    if(b.dataset.aksi === "dash") bukaHasil(f.id, "dash");
+    if(b.dataset.aksi === "inq") bukaHasil(f.id, "inq");
   }));
 }
 
@@ -338,34 +382,215 @@ $("salinLinkBtn").addEventListener("click", async () => {
 });
 $("bukaLinkBtn").addEventListener("click", () => window.open(linkIsi(QR_FORM.id), "_blank"));
 
-// ---------- Hasil ----------
-async function bukaHasil(id){
-  show("hasilScreen"); $("hJudul").textContent = "Memuat…"; $("hRingkas").innerHTML = ""; $("hTabel").innerHTML = "";
-  try{ HASIL = await apiGet({ action:"getSurveiHasil", id }); renderHasil(); }
-  catch(e){ $("hJudul").textContent = "Gagal: " + e.message; }
+// ---------- Hasil: data bersama utk Dashboard & Inquiry ----------
+const TARGET = 30;
+let TAB = "dash", SILANG = { a:"", b:"" };
+function setTab(t){
+  TAB = t; $("panelDash").style.display = t === "dash" ? "" : "none"; $("panelInq").style.display = t === "inq" ? "" : "none";
+  $("tabDash").classList.toggle("on", t === "dash"); $("tabInq").classList.toggle("on", t === "inq");
+  $("tabDash").setAttribute("aria-selected", t === "dash"); $("tabInq").setAttribute("aria-selected", t === "inq");
 }
-$("muatUlangBtn").addEventListener("click", () => HASIL && bukaHasil(HASIL.form.id));
-function renderHasil(){
-  const f = HASIL.form, rows = HASIL.rows, n = rows.length;
+$("tabDash").addEventListener("click", () => setTab("dash"));
+$("tabInq").addEventListener("click", () => setTab("inq"));
+async function bukaHasil(id, tab){
+  const sama = HASIL && HASIL.form.id === id, saringLama = sama ? $("saring").value : "";
+  if(!sama){ HASIL = null; SILANG = { a:"", b:"" }; $("panelDash").innerHTML = ""; $("inqList").innerHTML = ""; $("cari").value = ""; $("saringStatus").value = ""; $("saring").innerHTML = ""; }
+  setTab(tab || TAB); show("hasilScreen"); $("inqMsg").textContent = "";
+  if(!sama) $("hJudul").textContent = "Memuat…";
+  try{
+    HASIL = await apiGet({ action:"getSurveiHasil", id });
+    $("hJudul").textContent = HASIL.form.judul;
+    isiSaring(saringLama); renderSemua();
+  }catch(e){ $("hJudul").textContent = "Gagal memuat: " + e.message; }
+}
+$("muatUlangBtn").addEventListener("click", () => HASIL && bukaHasil(HASIL.form.id, TAB));
+const pilihanSoal = () => HASIL.form.pertanyaan.filter(q => q.tipe === "pilihan" || q.tipe === "centang");
+const pendek = t => String(t).replace(/\s*\((boleh pilih|opsional)[^)]*\)/i, "");
+// Jawaban satu responden utk satu soal, selalu array. "Lainnya: xxx" digabung jadi "Lainnya".
+function nilai(r, q, mentah){
+  const v = r.jawaban[q.id]; if(v === undefined || v === null || v === "") return [];
+  const arr = Array.isArray(v) ? v : [v];
+  return mentah ? arr : [...new Set(arr.map(x => /^Lainnya(:|$)/.test(x) && !q.opsi.includes(x) ? "Lainnya" : x))];
+}
+// { n: jumlah yg menjawab, baris: [[opsi, jumlah]] }. Pilihan lama yg sudah diganti di form tetap ditampilkan.
+function hitung(q, rows){
+  const m = new Map(q.opsi.map(o => [o, 0])); if(q.lainnya && !m.has("Lainnya")) m.set("Lainnya", 0);
+  let n = 0; rows.forEach(r => { const v = nilai(r, q); if(v.length) n++; v.forEach(x => m.set(x, (m.get(x) || 0) + 1)); });
+  return { n, baris: [...m] };
+}
+function teratas(q, rows){
+  const h = hitung(q, rows), max = Math.max(0, ...h.baris.map(b => b[1]));
+  return { n: h.n, max, nama: max ? h.baris.filter(b => b[1] === max).map(b => b[0]) : [] };
+}
+const persen = (c, n) => n ? Math.round(c / n * 100) + "%" : "0%";
+function isiSaring(pilih){
+  $("saring").innerHTML = '<option value="">Semua responden</option>' + pilihanSoal().map(q =>
+    `<optgroup label="${esc(pendek(q.teks))}">` + hitung(q, HASIL.rows).baris.filter(b => b[1]).map(([o, c]) => `<option value="${esc(q.id + "|" + o)}">${esc(o)} (${c})</option>`).join("") + "</optgroup>").join("");
+  $("saring").value = pilih || ""; if($("saring").selectedIndex < 0) $("saring").value = "";
+}
+function barisTersaring(){
+  const v = $("saring").value; if(!v) return HASIL.rows;
+  const i = v.indexOf("|"), q = HASIL.form.pertanyaan.find(x => x.id === v.slice(0, i));
+  return HASIL.rows.filter(r => nilai(r, q).includes(v.slice(i + 1)));
+}
+$("saring").addEventListener("change", () => HASIL && renderSemua());
+function renderSemua(){ renderDash(); renderInq(); }
+
+// ---------- Dashboard ----------
+// Alur: Masalah > Pertanyaan > Tujuan, lalu Temuan > Artinya, Uji dugaan, dan Langkah (diisi owner).
+const CATATAN_AWAL = {
+  masalah: "Jeda belum punya data siapa pembelinya, kapan mereka beli, dan kenapa pilih Jeda.",
+  pertanyaan: "Siapa pembeli utama Jeda, di lokasi dan jam berapa mereka beli, dan apa yang mereka cari?",
+  tujuan: "Menentukan lokasi dan jam fokus, menu andalan, pesan promosi, dan nasib Soft Cookies."
+};
+const cariSoal = re => HASIL.form.pertanyaan.find(q => (q.tipe === "pilihan" || q.tipe === "centang") && re.test(q.teks));
+const gabung = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " dan " + a[a.length - 1];
+function temuan(rows){
+  const out = [], dipakai = new Set();
+  const tambah = (topik, re, apa, arti) => {
+    const q = cariSoal(re); if(!q || dipakai.has(q.id)) return; dipakai.add(q.id);
+    const t = teratas(q, rows); if(!t.max) return;
+    const angka = `${t.max} dari ${t.n} orang`;
+    if(t.nama.length > 2) return out.push({ topik, apa: `Belum ada yang menonjol: ${t.nama.length} pilihan sama kuat`, arti: `Masing-masing dipilih ${angka}. Tunggu jawaban bertambah.` });
+    out.push({ topik, apa: apa(gabung(t.nama), angka), arti: arti(t.nama) });
+  };
+  const profil = [/jenis kelamin|gender/i, /^usia|umur/i, /kesibukan|pekerjaan/i].map(cariSoal).filter(Boolean);
+  if(profil.length > 1){
+    const b = profil.map(q => { dipakai.add(q.id); const t = teratas(q, rows); return t.max && t.nama.length === 1 ? `${t.nama[0]} (${persen(t.max, t.n)})` : ""; }).filter(Boolean);
+    if(b.length) out.push({ topik:"Siapa pembelinya", apa: b.join(", "), arti:"Ini jawaban terbanyak di tiap soal. Pakai sebagai acuan model foto, gaya bahasa, dan jam posting." });
+  }
+  tambah("Lokasi", /beli.*lokasi|lokasi.*beli/i, (n, a) => `Jawaban terbanyak dari ${n}, ${a}`, () => "Ini lokasi yang paling banyak mengisi survei, belum tentu yang paling laris. Cocokkan dengan penjualan di Jeda Report.");
+  tambah("Hari beli", /hari apa/i, (n, a) => `Paling sering beli: ${n}, ${a}`, () => "Atur jadwal rider dan stok supaya paling siap di hari ini.");
+  tambah("Jam beli", /jam berapa/i, (n, a) => `Jam ramai: ${n}, ${a}`, () => "Pastikan gerobak sudah di tempat dan stok lengkap sebelum jam ini.");
+  tambah("Menu favorit", /menu.*favorit/i, (n, a) => `${n} paling disukai, ${a}`, () => "Calon menu andalan. Cocokkan dengan menu terlaris sebelum dipasang besar di banner.");
+  tambah("Alasan memilih", /paling penting/i, (n, a) => `Yang dicari: ${n}, ${a}`, () => "Jadikan ini pesan utama di banner dan caption.");
+  tambah("Pesaing", /selain jeda/i, (n, a) => `Selain Jeda: ${n}, ${a}`, nm => nm.length === 1 && /hanya di jeda/i.test(nm[0]) ? "Mereka pelanggan setia. Jaga dengan kartu stamp, dan cari pembeli baru di luar kelompok ini." : "Ini pembanding utama di mata pembeli. Tonjolkan yang tidak mereka punya: kopi kelapa.");
+  if(cariSoal(/pernah beli.*cookies/i)) [/pernah beli.*cookies/i, /cookies.*kenapa|kenapa.*cookies/i].map(cariSoal).filter(Boolean).forEach(q => dipakai.add(q.id));
+  // Soal lain (form baru): temuan umum
+  pilihanSoal().filter(q => !dipakai.has(q.id)).forEach(q => {
+    const t = teratas(q, rows); if(!t.max || t.nama.length > 2) return;
+    out.push({ topik: pendek(q.teks), apa: `${gabung(t.nama)}, ${t.max} dari ${t.n} orang`, arti:"" });
+  });
+  return out;
+}
+function ujiCookies(rows){
+  const q = cariSoal(/pernah beli.*cookies/i), qa = cariSoal(/cookies.*kenapa|kenapa.*cookies/i); if(!q) return "";
+  const h = hitung(q, rows); if(!h.n) return "";
+  const belum = (h.baris.find(b => /belum/i.test(b[0])) || [0, 0])[1], pernah = h.n - belum, p = pernah / h.n;
+  let alasan = null;
+  if(qa){ const ha = hitung({ ...qa }, rows).baris.filter(b => b[1] && !/sudah sering/i.test(b[0])); const mx = Math.max(0, ...ha.map(b => b[1])); if(mx) alasan = { nama: ha.filter(b => b[1] === mx).map(b => b[0]), c: mx }; }
+  const buruk = alasan && alasan.nama.some(x => /rasa|harga/i.test(x)), promo = alasan && alasan.nama.some(x => /tahu/i.test(x));
+  let sinyal;
+  if(h.n < TARGET) sinyal = `Belum bisa disimpulkan. Butuh minimal ${TARGET} jawaban, sekarang ${h.n}.`;
+  else if(p < .2 || buruk) sinyal = "Dugaan melemah. Evaluasi rasa, harga, atau berhenti jual.";
+  else if(p >= .4 && promo) sinyal = "Dugaan menguat. Produknya layak lanjut, yang kurang promosinya.";
+  else sinyal = "Hasilnya campuran. Cocokkan dengan penjualan cookies dan produk dibuang.";
+  return `<h2 class="bag">Uji dugaan: Soft Cookies</h2><p class="sub">Dugaan ditulis dulu, baru dicek dengan jawaban.</p>
+    <div class="card"><p style="font-size:17px; font-weight:700; margin:0 0 12px">Dugaan: Soft Cookies layak lanjut, hanya banyak yang belum tahu.</p>
+    <div class="tiga"><div><b class="k">Pernah beli</b><p>${pernah} dari ${h.n} orang (${persen(pernah, h.n)}). Batas aman 40%.</p></div>
+    <div><b class="k">Alasan jarang atau belum beli</b><p>${alasan ? esc(gabung(alasan.nama)) + " (" + alasan.c + " orang)" : "Belum ada alasan yang masuk."}</p></div>
+    <div><b class="k">Sinyal saat ini</b><p>${esc(sinyal)}</p></div></div></div>`;
+}
+function grafik(q, rows){
+  const h = hitung(q, rows), max = Math.max(0, ...h.baris.map(b => b[1]));
+  // Pilihan berurutan (usia, jam) tetap urut; lainnya diurutkan dari terbanyak
+  const urut = q.opsi.filter(o => /\d/.test(o)).length > q.opsi.length / 2;
+  const baris = urut ? h.baris : h.baris.slice().sort((a, b) => b[1] - a[1]);
+  const lain = rows.flatMap(r => nilai(r, q, true)).filter(x => /^Lainnya: /.test(x)).map(x => x.slice(9));
+  return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${h.n} orang menjawab${q.tipe === "centang" ? ", boleh pilih lebih dari satu" : ""}</p>` +
+    baris.map(([o, c]) => `<div class="b${c && c === max ? " top" : ""}"><div class="teks"><span>${esc(o)}</span><span>${c} (${persen(c, h.n)})</span></div><div class="rel"><div class="isi" style="width:${h.n ? c / h.n * 100 : 0}%"></div></div></div>`).join("") +
+    (lain.length ? `<p class="ket" style="margin:10px 0 0">Isi "Lainnya": ${esc([...new Set(lain)].join(", "))}</p>` : "") + "</div>";
+}
+function tabelSilang(rows){
+  const s = pilihanSoal(); if(s.length < 2) return "";
+  const ada = id => s.some(q => q.id === id);
+  if(!ada(SILANG.a)) SILANG.a = (cariSoal(/beli.*lokasi|lokasi.*beli/i) || s[0]).id;
+  if(!ada(SILANG.b)) SILANG.b = (cariSoal(/jam berapa/i) || s.find(q => q.id !== SILANG.a)).id;
+  const A = s.find(q => q.id === SILANG.a), B = s.find(q => q.id === SILANG.b);
+  const opsi = sel => s.map(q => `<option value="${esc(q.id)}" ${q.id === sel ? "selected" : ""}>${esc(pendek(q.teks))}</option>`).join("");
+  const kolom = hitung(B, rows).baris.map(b => b[0]);
+  const isi = hitung(A, rows).baris.filter(b => b[1]).map(([a]) => {
+    const grup = rows.filter(r => nilai(r, A).includes(a) && nilai(r, B).length), hb = new Map(hitung(B, grup).baris);
+    return `<tr><th>${esc(a)}<br><span class="meta">${grup.length} orang</span></th>` + kolom.map(k => {
+      const c = hb.get(k) || 0, p = grup.length ? c / grup.length : 0;
+      return `<td style="background:${c ? `rgba(78,97,25,${(p > .5 ? .8 + p * .2 : .08 + p * .8).toFixed(2)})` : "#FAF7EE"}; color:${p > .5 ? "#fff" : "var(--ink)"}">${c ? persen(c, grup.length) + `<br><span style="font-size:12px">${c} orang</span>` : "0"}</td>`; }).join("") + "</tr>"; }).join("");
+  return `<h2 class="bag">Bandingkan kelompok</h2><p class="sub">Makin gelap, makin banyak yang memilih di baris itu.</p><div class="card">
+    <div class="alat" style="margin:0 0 10px"><select id="silangA" aria-label="Kelompok (baris)">${opsi(SILANG.a)}</select><select id="silangB" aria-label="Jawaban (kolom)">${opsi(SILANG.b)}</select></div>
+    ${A === B ? '<p class="meta">Pilih dua pertanyaan yang berbeda.</p>' : `<div class="silang"><table><thead><tr><th></th>${kolom.map(k => `<th style="text-align:center">${esc(k)}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`}</div>`;
+}
+function renderDash(){
+  const rows = barisTersaring(), n = rows.length, semua = HASIL.rows.length, out = $("panelDash");
+  const c = HASIL.catatan || {}, standar = !!cariSoal(/pernah beli.*cookies/i);
+  const isiC = k => c[k] || (standar ? CATATAN_AWAL[k] : "") || "";
   const klaim = rows.filter(r => r.status === "Sudah diklaim").length;
-  $("hJudul").textContent = f.judul;
-  $("hMeta").textContent = `${n}${f.kuota ? " / " + f.kuota : ""} responden · ${klaim} sudah klaim · ${n - klaim} belum`;
-  $("hRingkas").innerHTML = !n ? '<p class="meta">Belum ada jawaban.</p>' : f.pertanyaan.map((q, i) => {
-    const vals = rows.map(r => r.jawaban[q.id]).filter(v => v !== undefined && v !== "" && !(Array.isArray(v) && !v.length));
-    if(q.tipe === "singkat" || q.tipe === "paragraf"){
-      return `<div class="ringkas"><div class="t">${i + 1}. ${esc(q.teks)} <span class="meta">(${vals.length} jawaban)</span></div>` +
-        (vals.length ? vals.slice(-30).reverse().map(v => `<div class="teks-jawab">${esc(v)}</div>`).join("") : '<p class="meta">Belum ada.</p>') + "</div>";
-    }
-    const hit = {}; q.opsi.forEach(o => hit[o] = 0); let lain = 0;
-    vals.forEach(v => (Array.isArray(v) ? v : [v]).forEach(x => { if(hit[x] !== undefined) hit[x]++; else lain++; }));
-    const baris = Object.entries(hit); if(q.lainnya || lain) baris.push(["Lainnya", lain]);
-    const dasar = vals.length || 1;
-    return `<div class="ringkas"><div class="t">${i + 1}. ${esc(q.teks)} <span class="meta">(${vals.length} jawab)</span></div>` +
-      baris.map(([o, c]) => `<div class="bar"><span class="lbl">${esc(o)}</span><span class="trk"><span class="fill" style="display:block; width:${Math.round(c / dasar * 100)}%"></span></span><span class="n">${c} · ${Math.round(c / dasar * 100)}%</span></div>`).join("") + "</div>";
-  }).join("");
-  $("hTabel").innerHTML = rows.slice().reverse().map(r => `<tr><td>${esc(r.waktu)}</td><td><b>${esc(r.kode)}</b></td><td>${esc(r.wa)}</td>
-    <td class="st-${esc(r.status.split(" ")[0])}">${esc(r.status)}${r.riderKlaim ? "<br><span class='meta'>" + esc(r.riderKlaim) + " · " + esc(r.waktuKlaim) + "</span>" : ""}</td></tr>`).join("") ||
-    '<tr><td colspan="4" class="meta">Belum ada.</td></tr>';
+  const hariIni = new Date().toLocaleDateString("en-CA"), baru = rows.filter(r => r.waktu.slice(0, 10) === hariIni).length;
+  const blok = (k, l) => `<div><b class="k">${l}</b><p>${esc(isiC(k)) || '<span class="meta">Belum diisi</span>'}</p></div>`;
+  const qLok = cariSoal(/beli.*lokasi|lokasi.*beli/i);
+  let html = `<div class="card"><div class="tiga">${blok("masalah", "Masalah")}${blok("pertanyaan", "Pertanyaan utama")}${blok("tujuan", "Tujuan")}</div>
+    <button class="btn kecil" id="ubahCatatanBtn" style="margin-top:10px">Ubah teks ini</button>
+    <div id="editCatatan" style="display:none"><label for="cMasalah">Masalah</label><textarea id="cMasalah">${esc(isiC("masalah"))}</textarea><label for="cPertanyaan">Pertanyaan utama</label><textarea id="cPertanyaan">${esc(isiC("pertanyaan"))}</textarea><label for="cTujuan">Tujuan</label><textarea id="cTujuan">${esc(isiC("tujuan"))}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan</button></div><p class="status" data-catatan-msg style="margin:0; min-height:0"></p></div>`;
+  if(!semua){ out.innerHTML = html + '<div class="card" style="text-align:center">Belum ada jawaban. Bagikan QR-nya, hasil akan muncul di sini.</div>'; pasangDash(); return; }
+  if(n < TARGET) html += `<div class="peringatan"><b>Baru ${n} jawaban${$("saring").value ? " di kelompok ini" : ""}.</b> Anggap sebagai sinyal awal. Tunggu minimal ${TARGET} jawaban sebelum mengambil keputusan.</div>`;
+  html += `<div class="tiles"><div class="tile"><div class="v">${n}</div><div class="l">${$("saring").value ? "responden dari " + semua : "responden" + (HASIL.form.kuota ? " dari kuota " + HASIL.form.kuota : "")}</div></div>
+    <div class="tile"><div class="v">${baru}</div><div class="l">masuk hari ini</div></div>
+    <div class="tile"><div class="v">${klaim}</div><div class="l">hadiah diklaim (${persen(klaim, n)})</div></div>
+    <div class="tile"><div class="v">${Math.max(0, TARGET - n)}</div><div class="l">jawaban lagi menuju ${TARGET}</div></div></div>`;
+  const t = temuan(rows);
+  if(t.length) html += `<h2 class="bag">Temuan dan artinya</h2><p class="sub">Dibuat otomatis dari jawaban terbanyak.</p><div class="kisi">` + t.map(x => `<div class="card temuan"><p class="topik">${esc(x.topik)}</p><p class="apa">${esc(x.apa)}</p>${x.arti ? `<p class="arti">${esc(x.arti)}</p>` : ""}</div>`).join("") + "</div>";
+  html += `<h2 class="bag">Langkah berikutnya</h2><p class="sub">Tulis keputusan Anda setelah membaca temuan di atas.</p><div class="card"><textarea id="cLangkah" aria-label="Langkah berikutnya" placeholder="Contoh: mulai Senin, gerobak VBI buka jam 06.00">${esc(c.langkah || "")}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan langkah</button><p class="status" data-catatan-msg style="margin:6px 0 0; min-height:0"></p></div>`;
+  html += ujiCookies(rows) + tabelSilang(rows);
+  html += `<h2 class="bag">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna hijau tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
+    if(q.tipe === "pilihan" || q.tipe === "centang") return grafik(q, rows);
+    const v = rows.map(r => r.jawaban[q.id]).filter(Boolean).reverse();
+    return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${v.length} orang menjawab</p>` + (v.slice(0, 50).map(x => `<div class="teks-jawab">${esc(x)}</div>`).join("") || '<p class="meta">Belum ada jawaban.</p>') + "</div>"; }).join("") + "</div>";
+  if(qLok && !$("saring").value) html += `<h2 class="bag">Target per lokasi</h2><p class="sub">Minimal ${TARGET} jawaban per lokasi supaya bisa dibandingkan.</p><div class="card g">` + hitung(qLok, rows).baris.filter(b => b[0] !== "Lainnya" || b[1]).map(([o, k]) => `<div class="b top"><div class="teks"><span>${esc(o)}</span><span>${k} dari ${TARGET}</span></div><div class="rel"><div class="isi" style="width:${Math.min(100, k / TARGET * 100)}%"></div></div></div>`).join("") + "</div>";
+  const draf = $("cLangkah") ? $("cLangkah").value : null; // jangan hilangkan tulisan yang belum disimpan
+  out.innerHTML = html; if(draf) $("cLangkah").value = draf; pasangDash();
+}
+function pasangDash(){
+  $("ubahCatatanBtn").addEventListener("click", () => { const e = $("editCatatan"); e.style.display = e.style.display === "none" ? "" : "none"; });
+  [["silangA", "a"], ["silangB", "b"]].forEach(([id, k]) => { const el = $(id); if(el) el.addEventListener("change", () => { SILANG[k] = el.value; const y = window.scrollY; renderDash(); window.scrollTo(0, y); }); });
+  document.querySelectorAll("[data-simpan-catatan]").forEach(b => b.addEventListener("click", async () => {
+    const msg = b.closest(".card").querySelector("[data-catatan-msg]"), lama = HASIL.catatan || {}, id = HASIL.form.id;
+    const catatan = b.closest("#editCatatan")
+      ? { masalah: $("cMasalah").value, pertanyaan: $("cPertanyaan").value, tujuan: $("cTujuan").value, langkah: lama.langkah || "" }
+      : { ...lama, langkah: $("cLangkah").value };
+    b.disabled = true; msg.className = "status"; msg.textContent = "Menyimpan…";
+    try{
+      const d = await apiPost({ action:"simpanSurveiCatatan", id, catatan });
+      if(HASIL && HASIL.form.id === id) HASIL.catatan = d.catatan;
+      if(b.closest("#editCatatan"))renderDash();
+      else { msg.textContent = "Tersimpan"; msg.className = "status ok"; }
+    }catch(e){ msg.textContent = pesanServer(e); msg.className = "status err"; }
+    finally{ b.disabled = false; }
+  }));
+}
+const pesanServer = e => /tidak dikenali/i.test(e.message) ? "Kode.gs belum versi terbaru. Deploy dulu (New version), lalu coba lagi." : "Gagal: " + e.message;
+
+// ---------- Inquiry: daftar jawaban per orang + hapus ----------
+$("cari").addEventListener("input", () => HASIL && renderInq());
+$("saringStatus").addEventListener("change", () => HASIL && renderInq());
+function renderInq(){
+  const kata = $("cari").value.trim().toLowerCase(), angka = kata.replace(/\D/g, "").replace(/^0/, "62"), st = $("saringStatus").value, qs = HASIL.form.pertanyaan;
+  const teks = v => Array.isArray(v) ? v.join(", ") : String(v == null ? "" : v);
+  const rows = barisTersaring().filter(r => (!st || r.status === st) && (!kata || (r.kode + " " + r.wa + " " + r.riderKlaim + " " + Object.values(r.jawaban).map(teks).join(" ")).toLowerCase().includes(kata) || (angka.length > 3 && /^[\d\s+-]+$/.test(kata) && r.wa.includes(angka)))).reverse();
+  $("inqJumlah").textContent = `${rows.length} dari ${HASIL.rows.length} jawaban. Tekan satu baris untuk melihat isinya.`;
+  $("inqList").innerHTML = rows.map(r => `<details class="card r" data-kode="${esc(r.kode)}"><summary><span class="kiri"><span class="kd">${esc(r.kode)}</span><br><span class="meta">${esc(r.wa)}, ${esc(r.waktu)}</span></span><span class="st st-${esc(r.status.split(" ")[0])}">${esc(r.status)}</span></summary>
+    <div class="isi"><dl>${r.riderKlaim ? `<dt>Diklaim</dt><dd>${esc(r.waktuKlaim)}, oleh ${esc(r.riderKlaim)}</dd>` : ""}${r.berlakuSampai ? `<dt>Kode berlaku sampai</dt><dd>${esc(r.berlakuSampai)}</dd>` : ""}${qs.map(q => `<dt>${esc(pendek(q.teks))}</dt><dd>${esc(teks(r.jawaban[q.id])) || "-"}</dd>`).join("")}</dl>
+    <button class="btn bahaya full" data-hapus="${esc(r.kode)}" style="margin-top:16px">Hapus jawaban ini</button></div></details>`).join("") || `<div class="card" style="text-align:center">${HASIL.rows.length ? "Tidak ada jawaban yang cocok." : "Belum ada jawaban."}</div>`;
+  $("inqList").querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => hapusJawaban(b)));
+}
+async function hapusJawaban(b){
+  const r = HASIL.rows.find(x => x.kode === b.dataset.hapus), formId = HASIL.form.id, msg = $("inqMsg");
+  if(!confirm(`Hapus jawaban ${r.kode} (${r.wa})?\n\nNomor WA dan HP ini bisa mengisi lagi, dan kode ${r.kode} tidak berlaku lagi.` + (r.status === "Sudah diklaim" ? "\n\nPERHATIAN: hadiahnya sudah diklaim. Kalau dia isi lagi, dia dapat kode baru." : ""))) return;
+  b.disabled = true; b.textContent = "Menghapus…"; msg.className = "status"; msg.textContent = "";
+  try{
+    await apiPost({ action:"hapusSurveiJawaban", formId, kode: r.kode });
+    if(!HASIL || HASIL.form.id !== formId) return;
+    HASIL.rows = HASIL.rows.filter(x => x.kode !== r.kode);
+    isiSaring($("saring").value); renderSemua();
+    msg.textContent = `${r.kode} terhapus. Nomor ${r.wa} dan HP-nya bisa mengisi lagi.`; msg.className = "status ok"; msg.scrollIntoView({ block:"center" });
+  }catch(e){ msg.textContent = pesanServer(e); msg.className = "status err"; msg.scrollIntoView({ block:"center" }); b.disabled = false; b.textContent = "Hapus jawaban ini"; }
 }
 $("csvBtn").addEventListener("click", () => {
   if(!HASIL) return;

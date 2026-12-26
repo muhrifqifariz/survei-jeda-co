@@ -205,7 +205,8 @@ $("salinBtn").addEventListener("click", async () => {
     FORM = d.form;
     $("judul").textContent = FORM.judul;
     if(d.sudahIsi) return tampilSelesai(Object.assign({ hadiah: FORM.hadiah, pesan: FORM.pesan }, d.sudahIsi), true);
-    if(lokal) return tampilSelesai(lokal, true);
+    // Server bilang HP ini belum mengisi (mis. jawabannya sudah dihapus owner) -> boleh isi lagi
+    if(lokal){ try{ localStorage.removeItem(kunciLokal); }catch(e){} }
     renderSoal();
   }catch(e){
     if(lokal) return tampilSelesai(lokal, true);
