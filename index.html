@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4E6119">
+<meta name="theme-color" content="#1E4E79">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-j-192.png">
-<link rel="apple-touch-icon" href="icon-j-192.png">
+<link rel="icon" href="icon-biru-192.png">
+<link rel="apple-touch-icon" href="icon-biru-192.png">
 <title>Jeda Survei</title>
 <style>
-  :root{ --olive:#4E6119; --olive-dark:#3B4A12; --cream:#F6F1E6; --cream-2:#ECE5D3; --ink:#2A2E22; --soft:#646B57; --line:#D9D1BC; --danger:#B42318; --ok:#2F6B1F; }
+  :root{ --biru:#1E4E79; --biru-tua:#173B5C; --cream:#F6F1E6; --cream-2:#ECE5D3; --ink:#2A2E22; --soft:#646B57; --line:#D9D1BC; --danger:#B42318; --ok:#2F6B1F; }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--cream); color:var(--ink); font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:calc(15px * var(--fs, 1)); line-height:1.45; }
-  header{ background:var(--olive); color:#fff; padding:16px 18px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
+  header{ background:var(--biru); color:#fff; padding:16px 18px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
   header img{ height:38px; }
   header .eyebrow{ font-size:calc(11px * var(--fs, 1)); letter-spacing:1.5px; opacity:.85; margin:0; }
   header h1{ margin:0; font-size:calc(20px * var(--fs, 1)); }
@@ -20,7 +20,7 @@
   #ukuranPanel{ position:absolute; right:12px; top:calc(100% + 6px); width:min(300px, calc(100vw - 24px)); background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:0 8px 24px rgba(42,46,34,.18); }
   #ukuranPanel[hidden]{ display:none; }
   .ubar{ display:flex; align-items:center; gap:6px; margin-bottom:10px; } .ubar span{ flex:1; font-size:calc(14px * var(--fs, 1)); font-weight:600; } .ubar output{ width:48px; text-align:center; font-size:calc(14px * var(--fs, 1)); font-variant-numeric:tabular-nums; }
-  header .ubar button{ width:46px; height:42px; padding:0; font-size:calc(17px * var(--fs, 1)); } header #ukuranPanel button{ background:var(--cream); color:var(--olive-dark); border:1px solid var(--line); } header #ukuranPanel button:disabled{ opacity:.4; } header #ukuranReset{ width:100%; padding:10px; }
+  header .ubar button{ width:46px; height:42px; padding:0; font-size:calc(17px * var(--fs, 1)); } header #ukuranPanel button{ background:var(--cream); color:var(--biru-tua); border:1px solid var(--line); } header #ukuranPanel button:disabled{ opacity:.4; } header #ukuranReset{ width:100%; padding:10px; }
   header button{ background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:9px; padding:8px 12px; font-size:calc(13px * var(--fs, 1)); font-weight:600; }
   main{ max-width:640px; margin:0 auto; padding:16px 14px 60px; }
   .screen{ display:none; } .screen.active{ display:block; }
@@ -28,10 +28,10 @@
   label{ display:block; font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:12px 0 5px; font-weight:600; }
   input[type=text], input[type=number], input[type=password], textarea, select{ width:100%; padding:10px 11px; font-size:calc(15px * var(--fs, 1)); border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; }
   textarea{ min-height:70px; resize:vertical; }
-  input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--olive); }
+  input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--biru); }
   button{ font-family:inherit; cursor:pointer; }
-  .btn{ padding:11px 14px; border-radius:10px; border:1.5px solid var(--olive); background:#fff; color:var(--olive-dark); font-weight:650; font-size:calc(14px * var(--fs, 1)); }
-  .btn.primary{ background:var(--olive); color:#fff; }
+  .btn{ padding:11px 14px; border-radius:10px; border:1.5px solid var(--biru); background:#fff; color:var(--biru-tua); font-weight:650; font-size:calc(14px * var(--fs, 1)); }
+  .btn.primary{ background:var(--biru); color:#fff; }
   .btn.full{ width:100%; }
   .btn.kecil{ padding:7px 10px; font-size:calc(13px * var(--fs, 1)); }
   .btn.bahaya{ border-color:var(--danger); color:var(--danger); }
@@ -41,14 +41,14 @@
   .status.err{ color:var(--danger); font-weight:600; } .status.ok{ color:var(--ok); font-weight:600; }
   .form-item h3{ margin:0 0 4px; font-size:calc(16px * var(--fs, 1)); }
   .badge{ display:inline-block; font-size:calc(11.5px * var(--fs, 1)); font-weight:700; padding:2px 8px; border-radius:20px; }
-  .badge.on{ background:#E3EDCF; color:var(--olive-dark); } .badge.off{ background:#EEE; color:#777; }
+  .badge.on{ background:#DDE8F2; color:var(--biru-tua); } .badge.off{ background:#EEE; color:#777; }
   .meta{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin:6px 0 10px; }
   .soal{ border:1.5px solid var(--line); border-radius:12px; padding:12px; margin:10px 0; background:#FCFAF4; }
   .soal .atas{ display:flex; gap:6px; align-items:center; margin-bottom:6px; }
-  .soal .no{ font-weight:800; color:var(--olive-dark); min-width:22px; }
+  .soal .no{ font-weight:800; color:var(--biru-tua); min-width:22px; }
   .soal .atas button{ border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:calc(13px * var(--fs, 1)); }
   .cek{ display:flex; align-items:center; gap:6px; font-size:calc(13px * var(--fs, 1)); color:var(--ink); margin:8px 12px 0 0; font-weight:500; }
-  .cek input{ width:18px; height:18px; accent-color:var(--olive); }
+  .cek input{ width:18px; height:18px; accent-color:var(--biru); }
   table{ width:100%; border-collapse:collapse; font-size:calc(12.5px * var(--fs, 1)); }
   th, td{ text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
   .st-Sudah{ color:var(--ok); font-weight:700; } .st-Belum{ color:var(--soft); } .st-Kedaluwarsa{ color:var(--danger); }
@@ -56,18 +56,18 @@
   #qrCanvas{ width:100%; max-width:360px; display:block; margin:0 auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
   main.lebar{ max-width:1080px; }
   .lompat{ position:sticky; top:var(--atas, 68px); z-index:3; display:flex; gap:7px; overflow-x:auto; background:var(--cream); margin:0 -14px 10px; padding:8px 14px; scrollbar-width:none; } .lompat::-webkit-scrollbar{ display:none; } .lompat[hidden]{ display:none; }
-  .lompat button{ flex:none; padding:9px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--olive-dark); font-size:calc(14px * var(--fs, 1)); font-weight:600; }
+  .lompat button{ flex:none; padding:9px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--biru-tua); font-size:calc(14px * var(--fs, 1)); font-weight:600; }
   h2.bag{ scroll-margin-top:calc(var(--atas, 68px) + 62px); }
   .konteks summary{ cursor:pointer; font-weight:650; } .konteks[open] summary{ margin-bottom:12px; }
   .tabs{ display:flex; gap:4px; background:var(--cream-2); padding:4px; border-radius:12px; margin:0 0 12px; }
   .tabs button{ flex:1; padding:11px; border:none; border-radius:9px; background:transparent; font-size:calc(15px * var(--fs, 1)); font-weight:650; color:var(--soft); }
-  .tabs button.on{ background:#fff; color:var(--olive-dark); }
+  .tabs button.on{ background:#fff; color:var(--biru-tua); }
   .alat{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
   .alat select, .alat input{ flex:1 1 180px; width:auto; min-width:0; }
   .peringatan{ background:#FFF4DC; border:1px solid #E3C887; border-radius:12px; padding:11px 14px; margin:0 0 12px; font-size:calc(14px * var(--fs, 1)); }
   .tiga{ display:grid; gap:10px; }
   .tiga > div{ background:var(--cream); border-radius:10px; padding:12px 14px; }
-  .tiga b.k{ display:block; font-size:calc(13px * var(--fs, 1)); color:var(--olive-dark); margin-bottom:3px; }
+  .tiga b.k{ display:block; font-size:calc(13px * var(--fs, 1)); color:var(--biru-tua); margin-bottom:3px; }
   .tiga p{ margin:0; white-space:pre-line; }
   .tiles{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:0 0 12px; }
   .tile{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
@@ -80,8 +80,8 @@
   .g .b{ margin:9px 0; } .g .b .teks{ display:flex; justify-content:space-between; gap:12px; font-size:calc(13.5px * var(--fs, 1)); margin-bottom:3px; }
   .g .b .teks span:last-child{ white-space:nowrap; font-variant-numeric:tabular-nums; }
   .g .b.top .teks{ font-weight:700; }
-  .g .rel{ height:9px; background:#F3EEE0; border-radius:0 4px 4px 0; } .g .isi{ height:100%; background:#A9B38A; border-radius:0 4px 4px 0; }
-  .g .b.top .isi{ background:var(--olive); }
+  .g .rel{ height:9px; background:#F3EEE0; border-radius:0 4px 4px 0; } .g .isi{ height:100%; background:#A9BFD3; border-radius:0 4px 4px 0; }
+  .g .b.top .isi{ background:var(--biru); }
   .silang{ overflow-x:auto; } .silang table{ font-size:calc(13px * var(--fs, 1)); border-collapse:separate; border-spacing:2px; } .silang th{ border:none; font-weight:600; min-width:76px; vertical-align:bottom; }
   .silang td{ border:none; text-align:center; border-radius:4px; padding:9px 6px; font-variant-numeric:tabular-nums; } .silang tbody th{ min-width:112px; }
   .r{ padding:0; overflow:hidden; } .r summary{ list-style:none; cursor:pointer; padding:13px 15px; display:flex; gap:10px; align-items:center; }
@@ -89,7 +89,7 @@
   .r summary::after{ content:"▾"; color:var(--soft); } .r[open] summary::after{ content:"▴"; }
   .r .isi{ border-top:1px solid var(--line); padding:4px 15px 15px; } .r dl{ margin:0; } .r dt{ font-size:calc(12.5px * var(--fs, 1)); color:var(--soft); margin-top:10px; } .r dd{ margin:1px 0 0; font-weight:600; overflow-wrap:anywhere; }
   .st{ font-size:calc(12.5px * var(--fs, 1)); }
-  button:focus-visible, summary:focus-visible, select:focus-visible{ outline:3px solid #A9B38A; outline-offset:2px; }
+  button:focus-visible, summary:focus-visible, select:focus-visible{ outline:3px solid #A9BFD3; outline-offset:2px; }
   @media (max-width:759px){
     header{ padding:10px 14px; } header img{ height:32px; } header .eyebrow{ display:none; } header h1{ font-size:18px; white-space:nowrap; } header button{ font-size:13px; }
     main{ padding:12px 12px 48px; } .lompat{ margin:0 -12px 8px; padding:8px 12px; }
@@ -109,7 +109,7 @@
 </style>
 </head>
 <body>
-<div id="opening" aria-hidden="true"><img src="logo-opening.png" alt=""></div>
+<div id="opening" aria-hidden="true"><img src="logo-buka.png" alt=""></div>
 <script>try{ if(sessionStorage.getItem("jedaOpening")) document.getElementById("opening").remove(); sessionStorage.setItem("jedaOpening", "1"); }catch(e){}</script>
 <header>
   <img src="logo-j.png" alt="Jeda">
@@ -214,7 +214,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-logo-baru-v4";
+const APP_VERSION = "2026-12-26-warna-biru-v5";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -564,7 +564,7 @@ function tabelSilang(rows){
     const grup = rows.filter(r => nilai(r, A).includes(a) && nilai(r, B).length), hb = new Map(hitung(B, grup).baris);
     return `<tr><th>${esc(a)}<br><span class="meta">${grup.length} orang</span></th>` + kolom.map(k => {
       const c = hb.get(k) || 0, p = grup.length ? c / grup.length : 0;
-      return `<td style="background:${c ? `rgba(78,97,25,${(p > .5 ? .8 + p * .2 : .08 + p * .8).toFixed(2)})` : "#FAF7EE"}; color:${p > .5 ? "#fff" : "var(--ink)"}">${c ? persen(c, grup.length) + `<br><span style="font-size:calc(12px * var(--fs, 1))">${c} orang</span>` : "0"}</td>`; }).join("") + "</tr>"; }).join("");
+      return `<td style="background:${c ? `rgba(30,78,121,${(p > .5 ? .8 + p * .2 : .08 + p * .8).toFixed(2)})` : "#FAF7EE"}; color:${p > .5 ? "#fff" : "var(--ink)"}">${c ? persen(c, grup.length) + `<br><span style="font-size:calc(12px * var(--fs, 1))">${c} orang</span>` : "0"}</td>`; }).join("") + "</tr>"; }).join("");
   return `<h2 class="bag" id="sBanding">Bandingkan kelompok</h2><p class="sub">Makin gelap, makin banyak yang memilih di baris itu.</p><div class="card">
     <div class="alat" style="margin:0 0 10px"><select id="silangA" aria-label="Kelompok (baris)">${opsi(SILANG.a)}</select><select id="silangB" aria-label="Jawaban (kolom)">${opsi(SILANG.b)}</select></div>
     ${A === B ? '<p class="meta">Pilih dua pertanyaan yang berbeda.</p>' : `<div class="silang"><table><thead><tr><th></th>${kolom.map(k => `<th style="text-align:center">${esc(k)}</th>`).join("")}</tr></thead><tbody>${isi}</tbody></table></div>`}</div>`;
@@ -590,7 +590,7 @@ function renderDash(){
   if(t.length) html += `<h2 class="bag" id="sTemuan">Temuan dan artinya</h2><p class="sub">Dibuat otomatis dari jawaban terbanyak.</p><div class="kisi daftar">` + t.map(x => `<div class="card temuan"><p class="topik">${esc(x.topik)}</p><p class="apa">${esc(x.apa)}</p>${x.arti ? `<p class="arti">${esc(x.arti)}</p>` : ""}</div>`).join("") + "</div>";
   html += `<h2 class="bag" id="sLangkah">Langkah berikutnya</h2><p class="sub">Tulis keputusan Anda setelah membaca temuan di atas.</p><div class="card"><textarea id="cLangkah" aria-label="Langkah berikutnya" placeholder="Contoh: mulai Senin, gerobak VBI buka jam 06.00">${esc(c.langkah || "")}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan langkah</button><p class="status" data-catatan-msg style="margin:6px 0 0; min-height:0"></p></div>`;
   html += ujiCookies(rows) + tabelSilang(rows);
-  html += `<h2 class="bag" id="sGrafik">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna hijau tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
+  html += `<h2 class="bag" id="sGrafik">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna biru tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
     if(q.tipe === "pilihan" || q.tipe === "centang") return grafik(q, rows);
     const v = rows.map(r => r.jawaban[q.id]).filter(Boolean).reverse();
     return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${v.length} orang menjawab</p>` + (v.slice(0, 50).map(x => `<div class="teks-jawab">${esc(x)}</div>`).join("") || '<p class="meta">Belum ada jawaban.</p>') + "</div>"; }).join("") + "</div>";
