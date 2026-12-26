@@ -1,12 +1,38 @@
-const CACHE_NAME = "jeda-survei-v5";
+const CACHE_NAME = "jeda-survei-v6";
 const ASSETS = ["./index.html", "./isi.html", "./manifest.json", "./icon-j-192.png", "./icon-buka-512.png", "./logo-j.png", "./logo-opening.png", "./logo-buka.png", "./icon-biru-192.png", "./qrcode.js"];
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {})); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-// Selalu ambil versi terbaru dari jaringan; cache hanya cadangan saat offline.
-self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-  if(e.request.method !== "GET" || url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => {
-    const copy = r.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {}); return r;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+
+// Pasang versi baru: semua file diambil langsung dari server, bukan simpanan browser.
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
+});
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// NETWORK-FIRST: file aplikasi SELALU dicek ke server ("no-cache"), jadi update
+// langsung terpakai. Simpanan di HP hanya cadangan saat offline.
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url), milikApp = url.origin === self.location.origin;
+  if (!milikApp) return;
+  event.respondWith(
+    (milikApp ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req))
+      .then((res) => {
+        if (res && (res.ok || res.type === "opaque")) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: milikApp }).then((r) => r || (req.mode === "navigate" ? caches.match("./index.html") : Response.error())))
+  );
 });
