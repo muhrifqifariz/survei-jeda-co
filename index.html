@@ -229,7 +229,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-kupon-besok-v10";
+const APP_VERSION = "2026-12-26-soal-manis-v11";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -537,6 +537,7 @@ function temuan(rows){
   tambah("Hari beli", /hari apa/i, (n, a) => `Paling sering beli: ${n}, ${a}`, () => "Atur jadwal rider dan stok supaya paling siap di hari ini.");
   tambah("Jam beli", /jam berapa/i, (n, a) => `Jam ramai: ${n}, ${a}`, () => "Pastikan gerobak sudah di tempat dan stok lengkap sebelum jam ini.");
   tambah("Menu favorit", /menu.*favorit/i, (n, a) => `${n} paling disukai, ${a}`, () => "Calon menu andalan. Cocokkan dengan menu terlaris sebelum dipasang besar di banner.");
+  tambah("Tingkat manis", /manisnya/i, (n, a) => `Manisnya Jeda: ${n}, ${a}`, nm => nm.length > 1 ? "Pendapatnya terbelah. Cek per menu favorit di bagian Bandingkan sebelum mengubah resep." : /pas/i.test(nm[0]) ? "Pertahankan resep sekarang. Lihat juga berapa yang minta less atau no sugar." : /kurang/i.test(nm[0]) ? "Pertimbangkan menambah manis. Cek dulu per menu favorit di bagian Bandingkan." : "Coba resep yang kurang manis di satu lokasi dulu. Cek per menu favorit di bagian Bandingkan.");
   tambah("Alasan memilih", /paling penting/i, (n, a) => `Yang dicari: ${n}, ${a}`, () => "Jadikan ini pesan utama di banner dan caption.");
   tambah("Pesaing", /selain jeda/i, (n, a) => `Selain Jeda: ${n}, ${a}`, nm => nm.length === 1 && /hanya di jeda/i.test(nm[0]) ? "Mereka pelanggan setia. Jaga dengan kartu stamp, dan cari pembeli baru di luar kelompok ini." : "Ini pembanding utama di mata pembeli. Tonjolkan yang tidak mereka punya: kopi kelapa.");
   if(cariSoal(/pernah beli.*cookies/i)) [/pernah beli.*cookies/i, /cookies.*kenapa|kenapa.*cookies/i].map(cariSoal).filter(Boolean).forEach(q => dipakai.add(q.id));
