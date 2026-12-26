@@ -1,4 +1,4 @@
-const CACHE_NAME = "jeda-survei-v8";
+const CACHE_NAME = "jeda-survei-v9";
 const ASSETS = ["./index.html", "./isi.html", "./manifest.json", "./icon-app-192.png", "./icon-j-192.png", "./icon-buka-512.png", "./logo-j.png", "./icon-biru-192.png", "./qrcode.js"];
 
 // Pasang versi baru: semua file diambil langsung dari server, bukan simpanan browser.

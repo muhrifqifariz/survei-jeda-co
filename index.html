@@ -226,7 +226,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-opening-v8";
+const APP_VERSION = "2026-12-26-sosmed-v9";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -407,7 +407,7 @@ function gambarKartuQr(f){
   const hadiah = f.hadiah ? "🎁 " + f.hadiah : "Hadiah untuk kamu";
   bungkusTeks(x, hadiah, W / 2, oy + size + 60, kw - 80, 54, 2);
   x.fillStyle = "#fff"; x.font = `600 38px ${F}`; x.fillText("Kopi Kelapa Jeda", W / 2, H - 110);
-  x.font = `400 30px ${F}`; x.fillText("IG @kopikelapa.jeda · TikTok @jeda.co", W / 2, H - 60);
+  x.font = `400 30px ${F}`; x.fillText("Instagram, Threads & TikTok: @kopikelapa.jeda", W / 2, H - 60);
   return link;
 }
 function bungkusTeks(x, teks, cx, y, maxW, lh, maxBaris){
