@@ -230,7 +230,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-26-cek-server-v12";
+const APP_VERSION = "2026-12-27-pesan-share-v13";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -442,14 +442,22 @@ const blobQr = () => new Promise(res => $("qrCanvas").toBlob(res, "image/png"));
 $("unduhQrBtn").addEventListener("click", async () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(await blobQr()); a.download = namaFileQr(); document.body.appendChild(a); a.click(); a.remove();
 });
+// Pesan yang ikut saat QR dibagikan. adaGambar = false kalau HP hanya bisa kirim teks.
+function pesanShare(f, adaGambar){
+  const hadiah = String(f.hadiah || "").trim().replace(/[.\s]+$/, ""), syarat = teksSyarat(f);
+  return ["Halo kak, salam dari Kopi Kelapa Jeda 👋",
+    "Terima kasih sudah mendukung Jeda. Kami sedang mengadakan survei singkat supaya rasa, menu, dan lokasi Jeda makin pas buat kakak. Isinya cuma sekitar 1 menit.",
+    "Kalau kakak belum pernah isi survei ini, silakan klik link berikut" + (adaGambar ? " atau scan QR code di gambar" : "") + ":\n" + linkIsi(f.id),
+    "Selesai isi, kakak akan dapat kode hadiah" + (hadiah ? ": " + hadiah : "") + "." + (syarat ? " " + syarat + "." : "") + " Tunjukkan kodenya ke rider Jeda ya kak.",
+    "Terima kasih banyak 🙏"].join("\n\n");
+}
 $("shareQrBtn").addEventListener("click", async () => {
-  const link = linkIsi(QR_FORM.id), teks = "Isi survei Kopi Kelapa Jeda ±1 menit & dapat kode hadiah 🎁\n" + link;
   try{
     const file = new File([await blobQr()], namaFileQr(), { type:"image/png" });
-    if(navigator.canShare && navigator.canShare({ files:[file] })) return await navigator.share({ files:[file], text: teks });
-    if(navigator.share) return await navigator.share({ text: teks });
+    if(navigator.canShare && navigator.canShare({ files:[file] })) return await navigator.share({ files:[file], text: pesanShare(QR_FORM, true) });
+    if(navigator.share) return await navigator.share({ text: pesanShare(QR_FORM, false) });
   }catch(e){ if(e && e.name === "AbortError") return; }
-  window.open("https://wa.me/?text=" + encodeURIComponent(teks), "_blank");
+  window.open("https://wa.me/?text=" + encodeURIComponent(pesanShare(QR_FORM, false)), "_blank");
 });
 $("salinLinkBtn").addEventListener("click", async () => {
   try{ await navigator.clipboard.writeText(linkIsi(QR_FORM.id)); $("qrMsg").textContent = "Link tersalin ✓"; $("qrMsg").className = "status ok"; }
