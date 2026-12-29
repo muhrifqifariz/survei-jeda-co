@@ -55,6 +55,10 @@
   .teks-jawab{ font-size:calc(13px * var(--fs, 1)); padding:6px 0; border-bottom:1px solid var(--line); }
   #qrCanvas{ width:100%; max-width:360px; display:block; margin:0 auto; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
   main.lebar{ max-width:1080px; }
+  .stgrid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:12px; } @media (min-width:760px){ .stgrid{ grid-template-columns:repeat(4, 1fr); } }
+  .stk{ text-align:left; font-family:inherit; color:var(--ink); background:var(--cream); border:1.5px solid var(--line); border-left:5px solid var(--w); border-radius:10px; padding:9px 12px; } .stk b{ display:block; font-size:calc(21px * var(--fs, 1)); line-height:1.2; font-variant-numeric:tabular-nums; } .stk span{ display:block; font-size:calc(13px * var(--fs, 1)); }
+  .stk[aria-pressed=true]{ background:#DDE8F2; border-color:var(--biru); border-left-color:var(--w); }
+  .teks-jawab .dari{ display:block; color:var(--soft); font-size:calc(12.5px * var(--fs, 1)); margin-top:2px; }
   .lompat{ position:sticky; top:var(--atas, 68px); z-index:3; display:flex; gap:7px; overflow-x:auto; background:var(--cream); margin:0 -14px 10px; padding:8px 14px; scrollbar-width:none; } .lompat::-webkit-scrollbar{ display:none; } .lompat[hidden]{ display:none; }
   .lompat button{ flex:none; padding:9px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--biru-tua); font-size:calc(14px * var(--fs, 1)); font-weight:600; }
   h2.bag{ scroll-margin-top:calc(var(--atas, 68px) + 62px); }
@@ -72,6 +76,7 @@
   .tiles{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:0 0 12px; }
   .tile{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
   .tile .v{ font-size:calc(27px * var(--fs, 1)); font-weight:750; line-height:1.15; } .tile .l{ font-size:calc(13px * var(--fs, 1)); color:var(--soft); }
+  .tiles.tiga-kotak{ grid-template-columns:repeat(3, 1fr); }
   h2.bag{ font-size:calc(18px * var(--fs, 1)); margin:22px 0 3px; } p.sub{ margin:0 0 10px; color:var(--soft); font-size:calc(13.5px * var(--fs, 1)); }
   .kisi{ display:grid; gap:12px; } .kisi .card{ margin:0; min-width:0; }
   .temuan .apa{ font-size:calc(17px * var(--fs, 1)); font-weight:700; line-height:1.35; margin:0 0 7px; }
@@ -205,6 +210,7 @@
     <div class="card">
       <h3 style="margin:0; font-size:calc(18px * var(--fs, 1))" id="hJudul"></h3>
       <div class="alat">
+        <select id="lokasi" aria-label="Pilih lokasi"></select>
         <select id="saring" aria-label="Saring responden"></select>
         <button class="btn kecil" id="muatUlangBtn">Muat ulang</button>
         <button class="btn kecil" id="csvBtn">Unduh Excel (CSV)</button>
@@ -216,8 +222,9 @@
       <div class="card">
         <div class="alat" style="margin-top:0">
           <input type="text" id="cari" placeholder="Cari kode, nomor WA, atau isi jawaban" aria-label="Cari jawaban">
-          <select id="saringStatus" aria-label="Saring status kode"><option value="">Semua status</option><option>Belum diklaim</option><option>Belum aktif</option><option>Sudah diklaim</option><option>Kedaluwarsa</option></select>
+          <select id="saringStatus" aria-label="Saring status kode"><option value="">Semua status</option><option>Sudah diklaim</option><option value="Belum diklaim">Aktif (belum diklaim)</option><option>Belum aktif</option><option>Kedaluwarsa</option></select>
         </div>
+        <div id="inqStatus" class="stgrid" role="group" aria-label="Status kode hadiah"></div>
         <p class="meta" id="inqJumlah" style="margin:10px 0 0"></p>
       </div>
       <p class="status" id="inqMsg" role="status"></p>
@@ -230,7 +237,7 @@
 <script src="qrcode.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbys_3TssKzKvycmsQqI8MHg12aqUnFUpuTl8ZACXAyUrK5mnWNsaC1bmbMd1Tt8GhTl/exec";
-const APP_VERSION = "2026-12-27-pesan-share-v13";
+const APP_VERSION = "2026-12-29-lokasi-status-v14";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 $("versi").textContent = APP_VERSION;
@@ -477,14 +484,14 @@ function setTab(t){
 $("tabDash").addEventListener("click", () => setTab("dash"));
 $("tabInq").addEventListener("click", () => setTab("inq"));
 async function bukaHasil(id, tab){
-  const sama = HASIL && HASIL.form.id === id, saringLama = sama ? $("saring").value : "";
-  if(!sama){ HASIL = null; SILANG = { a:"", b:"" }; $("panelDash").innerHTML = ""; $("inqList").innerHTML = ""; $("cari").value = ""; $("saringStatus").value = ""; $("saring").innerHTML = ""; }
+  const sama = HASIL && HASIL.form.id === id, saringLama = sama ? $("saring").value : "", lokasiLama = sama ? $("lokasi").value : "";
+  if(!sama){ HASIL = null; SILANG = { a:"", b:"" }; $("panelDash").innerHTML = ""; $("inqList").innerHTML = ""; $("cari").value = ""; $("saringStatus").value = ""; $("saring").innerHTML = ""; $("lokasi").innerHTML = ""; $("inqStatus").innerHTML = ""; }
   setTab(tab || TAB); show("hasilScreen"); $("inqMsg").textContent = "";
   if(!sama) $("hJudul").textContent = "Memuat…";
   try{
     HASIL = await apiGet({ action:"getSurveiHasil", id });
     $("hJudul").textContent = HASIL.form.judul;
-    isiSaring(saringLama); renderSemua();
+    isiLokasi(lokasiLama); isiSaring(saringLama); renderSemua();
   }catch(e){ $("hJudul").textContent = "Gagal memuat: " + e.message; }
 }
 $("muatUlangBtn").addEventListener("click", () => HASIL && bukaHasil(HASIL.form.id, TAB));
@@ -507,16 +514,34 @@ function teratas(q, rows){
   return { n: h.n, max, nama: max ? h.baris.filter(b => b[1] === max).map(b => b[0]) : [] };
 }
 const persen = (c, n) => n ? Math.round(c / n * 100) + "%" : "0%";
+// Soal lokasi punya pilihan sendiri, jadi tidak ikut di "Semua responden".
+const soalLokasi = () => cariSoal(/beli.*lokasi|lokasi.*beli/i);
+const lokasiDari = r => { const q = soalLokasi(); return q ? nilai(r, q, true).map(x => x.replace(/^Lainnya: /, "")).join(", ") || "Lokasi tidak diisi" : ""; };
+function isiLokasi(pilih){
+  const q = soalLokasi(), el = $("lokasi"); el.style.display = q ? "" : "none";
+  el.innerHTML = `<option value="">Semua lokasi (${HASIL.rows.length})</option>` + (q ? hitung(q, HASIL.rows).baris.filter(b => b[1] || b[0] === pilih || b[0] !== "Lainnya").map(([o, c]) => `<option value="${esc(o)}">${esc(o)} (${c})</option>`).join("") : "");
+  el.value = pilih || ""; if(el.selectedIndex < 0) el.value = "";
+}
+function barisLokasi(){ const v = $("lokasi").value, q = soalLokasi(); return v && q ? HASIL.rows.filter(r => nilai(r, q).includes(v)) : HASIL.rows; }
 function isiSaring(pilih){
-  $("saring").innerHTML = '<option value="">Semua responden</option>' + pilihanSoal().map(q =>
-    `<optgroup label="${esc(pendek(q.teks))}">` + hitung(q, HASIL.rows).baris.filter(b => b[1]).map(([o, c]) => `<option value="${esc(q.id + "|" + o)}">${esc(o)} (${c})</option>`).join("") + "</optgroup>").join("");
+  const lok = soalLokasi(), rows = barisLokasi();
+  $("saring").innerHTML = '<option value="">Semua responden</option>' + pilihanSoal().filter(q => q !== lok).map(q =>
+    `<optgroup label="${esc(pendek(q.teks))}">` + hitung(q, rows).baris.filter(b => b[1] || q.id + "|" + b[0] === pilih).map(([o, c]) => `<option value="${esc(q.id + "|" + o)}">${esc(o)} (${c})</option>`).join("") + "</optgroup>").join("");
   $("saring").value = pilih || ""; if($("saring").selectedIndex < 0) $("saring").value = "";
 }
 function barisTersaring(){
-  const v = $("saring").value; if(!v) return HASIL.rows;
+  const v = $("saring").value, rows = barisLokasi(); if(!v) return rows;
   const i = v.indexOf("|"), q = HASIL.form.pertanyaan.find(x => x.id === v.slice(0, i));
-  return HASIL.rows.filter(r => nilai(r, q).includes(v.slice(i + 1)));
+  return rows.filter(r => nilai(r, q).includes(v.slice(i + 1)));
 }
+const adaSaringan = () => !!($("saring").value || $("lokasi").value);
+$("lokasi").addEventListener("change", () => { if(HASIL){ isiSaring($("saring").value); renderSemua(); } });
+// Status kode hadiah. Server menyebut kode yang siap dipakai "Belum diklaim"; di layar ditulis "Aktif".
+const STATUS_KODE = [["Sudah diklaim", "Sudah diklaim", "var(--ok)"], ["Belum diklaim", "Aktif", "var(--biru)"], ["Belum aktif", "Belum aktif", "#8A8F80"], ["Kedaluwarsa", "Kedaluwarsa", "var(--danger)"]];
+const labelStatus = st => (STATUS_KODE.find(x => x[0] === st) || [st, st])[1];
+// tombol = true: bisa ditekan utk menyaring (Inquiry)
+const kotakStatus = (rows, tombol, pilih) => STATUS_KODE.map(([st, l, w]) => { const c = rows.filter(r => r.status === st).length, isi = `<b>${persen(c, rows.length)}</b><span>${l}</span><span class="dari">${c} orang</span>`;
+  return tombol ? `<button type="button" class="stk" style="--w:${w}" data-st="${st}" aria-pressed="${pilih === st}">${isi}</button>` : `<div class="stk" style="--w:${w}">${isi}</div>`; }).join("");
 $("saring").addEventListener("change", () => HASIL && renderSemua());
 function renderSemua(){ renderDash(); renderInq(); }
 
@@ -607,7 +632,6 @@ function renderDash(){
   const rows = barisTersaring(), n = rows.length, semua = HASIL.rows.length, out = $("panelDash");
   const c = HASIL.catatan || {}, standar = !!cariSoal(/pernah beli.*cookies/i);
   const isiC = k => c[k] || (standar ? CATATAN_AWAL[k] : "") || "";
-  const klaim = rows.filter(r => r.status === "Sudah diklaim").length;
   const hariIni = new Date().toLocaleDateString("en-CA"), baru = rows.filter(r => r.waktu.slice(0, 10) === hariIni).length;
   const blok = (k, l) => `<div><b class="k">${l}</b><p>${esc(isiC(k)) || '<span class="meta">Belum diisi</span>'}</p></div>`;
   const qLok = cariSoal(/beli.*lokasi|lokasi.*beli/i);
@@ -615,24 +639,24 @@ function renderDash(){
     <button class="btn kecil" id="ubahCatatanBtn" style="margin-top:10px">Ubah teks ini</button>
     <div id="editCatatan" style="display:none"><label for="cMasalah">Masalah</label><textarea id="cMasalah">${esc(isiC("masalah"))}</textarea><label for="cPertanyaan">Pertanyaan utama</label><textarea id="cPertanyaan">${esc(isiC("pertanyaan"))}</textarea><label for="cTujuan">Tujuan</label><textarea id="cTujuan">${esc(isiC("tujuan"))}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan</button></div><p class="status" data-catatan-msg style="margin:0; min-height:0"></p></details>`;
   if(!semua){ out.innerHTML = html + '<div class="card" style="text-align:center">Belum ada jawaban. Bagikan QR-nya, hasil akan muncul di sini.</div>'; pasangDash(); return; }
-  if(n < TARGET) html += `<div class="peringatan"><b>Baru ${n} jawaban${$("saring").value ? " di kelompok ini" : ""}.</b> Anggap sebagai sinyal awal. Tunggu minimal ${TARGET} jawaban sebelum mengambil keputusan.</div>`;
-  html += `<div class="tiles"><div class="tile"><div class="v">${n}</div><div class="l">${$("saring").value ? "responden dari " + semua : "responden" + (HASIL.form.kuota ? " dari kuota " + HASIL.form.kuota : "")}</div></div>
+  if(n < TARGET) html += `<div class="peringatan"><b>Baru ${n} jawaban${adaSaringan() ? " di kelompok ini" : ""}.</b> Anggap sebagai sinyal awal. Tunggu minimal ${TARGET} jawaban sebelum mengambil keputusan.</div>`;
+  html += `<div class="tiles tiga-kotak"><div class="tile"><div class="v">${n}</div><div class="l">${adaSaringan() ? "responden dari " + semua : "responden" + (HASIL.form.kuota ? " dari kuota " + HASIL.form.kuota : "")}</div></div>
     <div class="tile"><div class="v">${baru}</div><div class="l">masuk hari ini</div></div>
-    <div class="tile"><div class="v">${klaim}</div><div class="l">hadiah diklaim (${persen(klaim, n)})</div></div>
     <div class="tile"><div class="v">${Math.max(0, TARGET - n)}</div><div class="l">jawaban lagi menuju ${TARGET}</div></div></div>`;
-  const t = temuan(rows);
+  if(n) html += `<h2 class="bag" id="sStatus">Status kode hadiah</h2><p class="sub">Persentase dari ${n} responden. Aktif = bisa dipakai sekarang tapi belum diklaim.</p><div class="card"><div class="stgrid" style="margin:0">${kotakStatus(rows)}</div></div>`;
+  const t = temuan(rows).filter(x => !($("lokasi").value && x.topik === "Lokasi"));
   if(t.length) html += `<h2 class="bag" id="sTemuan">Temuan dan artinya</h2><p class="sub">Dibuat otomatis dari jawaban terbanyak.</p><div class="kisi daftar">` + t.map(x => `<div class="card temuan"><p class="topik">${esc(x.topik)}</p><p class="apa">${esc(x.apa)}</p>${x.arti ? `<p class="arti">${esc(x.arti)}</p>` : ""}</div>`).join("") + "</div>";
   html += `<h2 class="bag" id="sLangkah">Langkah berikutnya</h2><p class="sub">Tulis keputusan Anda setelah membaca temuan di atas.</p><div class="card"><textarea id="cLangkah" aria-label="Langkah berikutnya" placeholder="Contoh: mulai Senin, gerobak VBI buka jam 06.00">${esc(c.langkah || "")}</textarea><button class="btn primary" data-simpan-catatan style="margin-top:10px">Simpan langkah</button><p class="status" data-catatan-msg style="margin:6px 0 0; min-height:0"></p></div>`;
   html += ujiCookies(rows) + tabelSilang(rows);
   html += `<h2 class="bag" id="sGrafik">Jawaban per pertanyaan</h2><p class="sub">Jawaban terbanyak berwarna biru tua.</p><div class="kisi">` + HASIL.form.pertanyaan.map(q => {
     if(q.tipe === "pilihan" || q.tipe === "centang") return grafik(q, rows);
-    const v = rows.map(r => r.jawaban[q.id]).filter(Boolean).reverse();
-    return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${v.length} orang menjawab</p>` + (v.slice(0, 50).map(x => `<div class="teks-jawab">${esc(x)}</div>`).join("") || '<p class="meta">Belum ada jawaban.</p>') + "</div>"; }).join("") + "</div>";
-  if(qLok && !$("saring").value) html += `<h2 class="bag" id="sLokasi">Target per lokasi</h2><p class="sub">Minimal ${TARGET} jawaban per lokasi supaya bisa dibandingkan.</p><div class="card g">` + hitung(qLok, rows).baris.filter(b => b[0] !== "Lainnya" || b[1]).map(([o, k]) => `<div class="b top"><div class="teks"><span>${esc(o)}</span><span>${k} dari ${TARGET}</span></div><div class="rel"><div class="isi" style="width:${Math.min(100, k / TARGET * 100)}%"></div></div></div>`).join("") + "</div>";
+    const v = rows.filter(r => r.jawaban[q.id]).reverse();
+    return `<div class="card g"><p class="t">${esc(pendek(q.teks))}</p><p class="ket">${v.length} orang menjawab</p>` + (v.slice(0, 50).map(x => `<div class="teks-jawab">${esc(x.jawaban[q.id])}${qLok ? `<span class="dari">📍 ${esc(lokasiDari(x))}</span>` : ""}</div>`).join("") || '<p class="meta">Belum ada jawaban.</p>') + "</div>"; }).join("") + "</div>";
+  if(qLok && !adaSaringan()) html += `<h2 class="bag" id="sLokasi">Target per lokasi</h2><p class="sub">Minimal ${TARGET} jawaban per lokasi supaya bisa dibandingkan.</p><div class="card g">` + hitung(qLok, rows).baris.filter(b => b[0] !== "Lainnya" || b[1]).map(([o, k]) => `<div class="b top"><div class="teks"><span>${esc(o)}</span><span>${k} dari ${TARGET}</span></div><div class="rel"><div class="isi" style="width:${Math.min(100, k / TARGET * 100)}%"></div></div></div>`).join("") + "</div>";
   const draf = $("cLangkah") ? $("cLangkah").value : null; // jangan hilangkan tulisan yang belum disimpan
   out.innerHTML = html; if(draf) $("cLangkah").value = draf; pasangDash();
 }
-const BAGIAN = [["sTemuan", "Temuan"], ["sLangkah", "Langkah"], ["sCookies", "Cookies"], ["sBanding", "Bandingkan"], ["sGrafik", "Grafik"], ["sLokasi", "Lokasi"]];
+const BAGIAN = [["sStatus", "Status kode"], ["sTemuan", "Temuan"], ["sLangkah", "Langkah"], ["sCookies", "Cookies"], ["sBanding", "Bandingkan"], ["sGrafik", "Grafik"], ["sLokasi", "Lokasi"]];
 function pasangDash(){
   $("konteks").addEventListener("toggle", () => { KONTEKS_BUKA = $("konteks").open; });
   const ada = BAGIAN.filter(b => $(b[0]));
@@ -660,12 +684,15 @@ const pesanServer = e => /tidak dikenali/i.test(e.message) ? "Kode.gs belum vers
 // ---------- Inquiry: daftar jawaban per orang + hapus ----------
 $("cari").addEventListener("input", () => HASIL && renderInq());
 $("saringStatus").addEventListener("change", () => HASIL && renderInq());
+// Tekan kotak status = saring; tekan lagi = tampil semua.
+$("inqStatus").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if(!b || !HASIL) return; const st = b.dataset.st; $("saringStatus").value = $("saringStatus").value === st ? "" : st; renderInq(); const f = $("inqStatus").querySelector(`[data-st="${st}"]`); if(f) f.focus(); });
 function renderInq(){
   const kata = $("cari").value.trim().toLowerCase(), angka = kata.replace(/\D/g, "").replace(/^0/, "62"), st = $("saringStatus").value, qs = HASIL.form.pertanyaan;
   const teks = v => Array.isArray(v) ? v.join(", ") : String(v == null ? "" : v);
-  const rows = barisTersaring().filter(r => (!st || r.status === st) && (!kata || (r.kode + " " + r.wa + " " + r.riderKlaim + " " + Object.values(r.jawaban).map(teks).join(" ")).toLowerCase().includes(kata) || (angka.length > 3 && /^[\d\s+-]+$/.test(kata) && r.wa.includes(angka)))).reverse();
+  const cocok = barisTersaring().filter(r => (!kata || (r.kode + " " + r.wa + " " + r.riderKlaim + " " + Object.values(r.jawaban).map(teks).join(" ")).toLowerCase().includes(kata) || (angka.length > 3 && /^[\d\s+-]+$/.test(kata) && r.wa.includes(angka)))), rows = cocok.filter(r => !st || r.status === st).reverse();
+  $("inqStatus").innerHTML = kotakStatus(cocok, true, st);
   $("inqJumlah").textContent = `${rows.length} dari ${HASIL.rows.length} jawaban. Tekan satu baris untuk melihat isinya.`;
-  $("inqList").innerHTML = rows.map(r => `<details class="card r" data-kode="${esc(r.kode)}"><summary><span class="kiri"><span class="kd">${esc(r.kode)}</span><br><span class="meta">${esc(r.wa)}, ${esc(r.waktu)}</span></span><span class="st st-${esc(r.status.split(" ")[0])}">${esc(r.status)}</span></summary>
+  $("inqList").innerHTML = rows.map(r => `<details class="card r" data-kode="${esc(r.kode)}"><summary><span class="kiri"><span class="kd">${esc(r.kode)}</span><br><span class="meta">${esc(r.wa)}, ${esc(r.waktu)}${soalLokasi() ? "<br>📍 " + esc(lokasiDari(r)) : ""}</span></span><span class="st st-${esc(r.status.split(" ")[0])}">${esc(labelStatus(r.status))}</span></summary>
     <div class="isi"><dl>${r.riderKlaim ? `<dt>Diklaim</dt><dd>${esc(r.waktuKlaim)}, oleh ${esc(r.riderKlaim)}</dd>` : ""}${r.berlakuMulai ? `<dt>Kode bisa dipakai mulai</dt><dd>${esc(r.berlakuMulai)}</dd>` : ""}${r.berlakuSampai ? `<dt>Kode berlaku sampai</dt><dd>${esc(r.berlakuSampai)}</dd>` : ""}${qs.map(q => `<dt>${esc(pendek(q.teks))}</dt><dd>${esc(teks(r.jawaban[q.id])) || "-"}</dd>`).join("")}</dl>
     <button class="btn bahaya full" data-hapus="${esc(r.kode)}" style="margin-top:16px">Hapus jawaban ini</button></div></details>`).join("") || `<div class="card" style="text-align:center">${HASIL.rows.length ? "Tidak ada jawaban yang cocok." : "Belum ada jawaban."}</div>`;
   $("inqList").querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => hapusJawaban(b)));
@@ -678,7 +705,7 @@ async function hapusJawaban(b){
     await apiPost({ action:"hapusSurveiJawaban", formId, kode: r.kode });
     if(!HASIL || HASIL.form.id !== formId) return;
     HASIL.rows = HASIL.rows.filter(x => x.kode !== r.kode);
-    isiSaring($("saring").value); renderSemua();
+    isiLokasi($("lokasi").value); isiSaring($("saring").value); renderSemua();
     msg.textContent = `${r.kode} terhapus. Nomor ${r.wa} dan HP-nya bisa mengisi lagi.`; msg.className = "status ok"; msg.scrollIntoView({ block:"center" });
   }catch(e){ msg.textContent = pesanServer(e); msg.className = "status err"; msg.scrollIntoView({ block:"center" }); b.disabled = false; b.textContent = "Hapus jawaban ini"; }
 }
